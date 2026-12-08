@@ -73,60 +73,67 @@ window.FOUNDERS = [
     theme: "emerald",
     name: "Theerth KR",
     shortName: "Theerth KR",
-    role: "On-Device AI, Mobile Systems & Embedded Engineering",
-    bio: "Builds zero-cloud AI search engines, GST financial compliance software, and deterministic edge hardware for privacy-sensitive enterprise environments.",
+    role: "On-Device AI, Mobile Systems & Commercial Software",
+    bio: "Builds privacy-first mobile AI tools, GST billing and CRM software, and embedded hardware systems—delivering reliable software for teams that need speed and full data ownership.",
     avatar: "https://avatars.githubusercontent.com/u/142710502?v=4",
     initials: "TK",
     linkLabel: "github.com/theerthkr",
     linkUrl: "https://github.com/theerthkr",
     projects: [
       {
-        title: "EssentialMoments Semantic Search",
-        domain: "On-Device AI · Android",
+        title: "EssentialMoments",
+        domain: "On-Device AI · Private Visual Search",
         year: "2026",
-        summary: "100% offline Android visual search engine powered by local CLIP neural embeddings and vector indexing—enabling natural-language retrieval with zero cloud egress.",
+        summary: "100% offline Android visual search engine powered by local CLIP neural embeddings—enabling field and enterprise teams to search sensitive image archives in plain language with zero cloud uploads.",
         url: "https://github.com/theerthkr/EssentialMoments"
       },
       {
-        title: "Shigra Khata GST Billing SaaS",
-        domain: "FinTech & Tax Compliance",
+        title: "Shigra Khata",
+        domain: "FinTech · GST Billing & CRM Software",
         year: "2026",
-        summary: "Automated GST invoicing, structured ledger tracking, and reconciliation software designed to eliminate billing errors for commercial enterprises.",
+        summary: "Commercial GST invoicing, client ledger tracking, and billing automation software designed to cut manual reconciliation errors and speed up day-to-day financial operations.",
         url: "https://github.com/theerthkr/shigra-khata"
       },
       {
-        title: "MicroPP Autonomous Edge Control",
-        domain: "Embedded Firmware · ESP32",
-        year: "2026",
-        summary: "Real-time C++ robotics firmware implementing sensor calibration, path optimization, and closed-loop PID motor control for autonomous navigation.",
-        url: "https://github.com/theerthkr/micropp"
+        title: "ESRT–ALOU",
+        domain: "Robotics · Embedded Tech · SSIP / GUIITAR",
+        year: "2025",
+        summary: "Interdisciplinary SSIP-backed innovation project at GSFC University combining embedded hardware, software intelligence, and human-centered design into an interactive robotic companion.",
+        url: "https://github.com/theerthkr"
       },
       {
-        title: "SkillForge Workforce Mobile",
-        domain: "Enterprise Android · Compose",
+        title: "SkillForge",
+        domain: "Enterprise Mobile · Kotlin & Compose",
         year: "2026",
-        summary: "Offline-resilient Kotlin and Jetpack Compose training client architected around single-payload data ingestion and instant on-device querying.",
+        summary: "Lightweight, offline-resilient Android learning client built around single-payload syncing and instant local querying for uninterrupted workforce onboarding.",
         url: "https://github.com/theerthkr/SkillForge"
+      },
+      {
+        title: "MicroPP",
+        domain: "Embedded Systems · Autonomous Control",
+        year: "2026",
+        summary: "Deterministic C++ firmware for ESP32 hardware implementing multi-sensor calibration, path optimization, and closed-loop PID motor control.",
+        url: "https://github.com/theerthkr/micropp"
       }
     ],
     experience: [
       {
-        period: "2025 – Present",
-        role: "Lead Mobile & On-Device AI Engineer",
-        company: "Privacy-First Enterprise Systems",
-        summary: "Architected air-gapped semantic search pipelines using local neural embeddings so field teams can run AI without cloud data exposure."
+        period: "Vadodara, India",
+        role: "Software & Mobile Solutions Developer",
+        company: "Lexman Technologies",
+        summary: "Delivered commercial technology solutions across mobile applications, client CRM workflows, and billing software."
       },
       {
-        period: "2025 – 2026",
-        role: "Co-Architect, FinTech SaaS",
-        company: "Shigra Khata Commercial Platform",
-        summary: "Engineered automated GST billing workflows, ledger schemas, and rapid deployment tooling for mid-market commercial compliance."
+        period: "Commercial SaaS",
+        role: "Co-Developer, Billing & CRM Systems",
+        company: "Shigra Khata",
+        summary: "Co-architected GST invoicing workflows, structured customer ledgers, and compliance-ready billing tools for growing businesses."
       },
       {
-        period: "2024 – 2025",
-        role: "Embedded Systems Engineer",
-        company: "Autonomous Edge Prototyping",
-        summary: "Developed deterministic C++ firmware, real-time PID control loops, and multi-sensor calibration routines on ESP32 hardware."
+        period: "GSFC University",
+        role: "Hardware & Applied AI Contributor",
+        company: "GUIITAR Council · SSIP Innovation",
+        summary: "Co-developed the ESRT–ALOU embedded robotics prototype and offline AI software initiatives under the university's SSIP program."
       }
     ]
   },
@@ -135,67 +142,67 @@ window.FOUNDERS = [
     theme: "crimson",
     name: "Chandraveer Singh Solanki",
     shortName: "Chandraveer Singh Solanki",
-    role: "Distributed Cloud, AI Governance & Enterprise Analytics",
-    bio: "Architects production backend pipelines, privacy-first AI governance gateways, and executive telemetry platforms for security-conscious organizations.",
+    role: "Distributed Systems, Enterprise Automation & AI Infrastructure",
+    bio: "Architects scalable backend notification pipelines, privacy-first AI governance layers, and commercial billing and analytics systems built for real-world corporate operations.",
     avatar: "https://avatars.githubusercontent.com/u/93984651?v=4",
     initials: "CS",
     linkLabel: "github.com/Blackx16",
     linkUrl: "https://github.com/Blackx16",
     projects: [
       {
-        title: "Contxt Enterprise AI Context Layer",
-        domain: "AI Governance · MCP Server",
+        title: "Email-to-Alert Distributed Platform",
+        domain: "Enterprise Automation · FastAPI & Redis",
         year: "2026",
-        summary: "Portable Model Context Protocol server classifying sensitive corporate data on-device via fine-tuned Gemma 3 and WebGPU before external AI routing.",
-        url: "https://github.com/Blackx16/contxt"
-      },
-      {
-        title: "Email-to-Alert Distributed Pipeline",
-        domain: "Cloud Backend · FastAPI & Redis",
-        year: "2026",
-        summary: "Fault-tolerant message aggregation and executive notification platform unifying Gmail API, Microsoft Graph, and IMAP over asynchronous Celery queues.",
+        summary: "Production-grade email aggregation and real-time executive alert pipeline unifying Gmail API, Microsoft Graph, and IMAP with OAuth2 security, Celery queues, and PostgreSQL.",
         url: "https://github.com/Blackx16/email-to-telegram-architecture"
       },
       {
-        title: "HexLedger Credential Verification",
-        domain: "Blockchain Compliance · Ethereum",
+        title: "Contxt",
+        domain: "AI Governance · Privacy-First MCP Server",
         year: "2026",
-        summary: "Decentralized certification system on Ethereum Sepolia issuing tamper-proof, QR-verifiable credentials for workforce and vendor audits.",
+        summary: "Portable AI context layer classifying sensitive corporate data locally via fine-tuned Gemma 3 and WebGPU—enabling safe enterprise AI adoption without exposing private records.",
+        url: "https://github.com/Blackx16/contxt"
+      },
+      {
+        title: "Shigra Khata",
+        domain: "FinTech · GST Billing & CRM Software",
+        year: "2026",
+        summary: "Co-developed commercial GST billing and CRM interfaces streamlining invoicing, customer record tracking, and tax-ready financial reporting.",
+        url: "https://github.com/Blackx16/shigra-khata"
+      },
+      {
+        title: "KS Legal Diagnostic Workstation",
+        domain: "Enterprise Strategy · Technical SEO & GEO",
+        year: "2026",
+        summary: "Interactive executive audit platform built for KS Legal & Associates covering technical triage, Schema.org structure, and AI-search (GEO) intelligence.",
+        url: "https://github.com/Blackx16/kslegal-seo-report"
+      },
+      {
+        title: "HexLedger",
+        domain: "Compliance · Tamper-Proof Verification",
+        year: "2026",
+        summary: "Decentralized credentialing and certificate verification system on Ethereum issuing QR-verifiable records for fast HR, vendor, and compliance audits.",
         url: "https://github.com/Blackx16/hexledger"
-      },
-      {
-        title: "Edge Tensor AI Inference Node",
-        domain: "Local LLM · LiteRT & ONNX",
-        year: "2026",
-        summary: "Self-hosted Wi-Fi OpenAI-compatible multimodal inference runtime optimized for low-memory edge hardware deployments.",
-        url: "https://github.com/Blackx16/pixel6a-tensor-ai-node"
-      },
-      {
-        title: "Executive Telemetry & SEO Diagnostics",
-        domain: "Enterprise BI · TypeScript",
-        year: "2026",
-        summary: "Multi-brand executive analytics rollups and dual-lens technical SEO/GEO audit workstations built for legal and commercial leadership teams.",
-        url: "https://github.com/Blackx16/mtools-dashboard"
       }
     ],
     experience: [
       {
-        period: "2025 – Present",
-        role: "Distributed Systems & AI Infra Lead",
-        company: "Enterprise Cloud & AI Practice",
-        summary: "Designed privacy-first MCP governance servers, FastAPI/Celery/Redis notification pipelines, and self-hosted local AI inference nodes."
+        period: "Vadodara, India",
+        role: "Software & Backend Solutions Developer",
+        company: "Lexman Technologies",
+        summary: "Built commercial web, mobile-connected backend, and CRM/billing software tailored to enterprise client operations."
       },
       {
-        period: "2025 – 2026",
-        role: "Technical Strategy & Analytics Consultant",
-        company: "Legal & Multi-Brand Clients",
-        summary: "Delivered executive SEO/GEO diagnostic workstations, multi-brand telemetry dashboards, and commercial web systems."
+        period: "Data Analytics",
+        role: "Data Analytics Intern",
+        company: "IBM SkillsBuild · CSRBOX",
+        summary: "Delivered Python-based data analysis and structured reporting workflows focused on commercial decision support."
       },
       {
-        period: "2024 – 2025",
-        role: "Full-Stack & FinTech Engineer",
-        company: "Shigra Khata & Digital Identity",
-        summary: "Co-built TypeScript GST billing interfaces alongside Ethereum-backed tamper-proof credential verification tooling."
+        period: "GSFC University",
+        role: "Systems & Product Contributor",
+        company: "GUIITAR Council · SSIP Innovation",
+        summary: "Collaborated on ESRT–ALOU, EssentialMoments, and Shigra Khata across embedded prototyping, on-device AI, and commercial SaaS."
       }
     ]
   }
