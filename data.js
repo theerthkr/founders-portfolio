@@ -41,7 +41,7 @@ window.FOUNDERS = [
       },
       {
         title: "ESRT–ALOU",
-        domain: "Robotics · Embedded Tech · SSIP / GUIITAR",
+        domain: "Robotics · Embedded Tech · SSIP Innovation",
         year: "2025",
         summary: "Interdisciplinary SSIP innovation project at GSFC University building an interactive emotional-support robotic companion—integrating embedded hardware, software intelligence, and human-centered design.",
         url: "https://mahimator.netlify.app"
@@ -96,7 +96,7 @@ window.FOUNDERS = [
       },
       {
         title: "ESRT–ALOU",
-        domain: "Robotics · Embedded Tech · SSIP / GUIITAR",
+        domain: "Robotics · Embedded Tech · SSIP Innovation",
         year: "2025",
         summary: "Interdisciplinary SSIP-backed innovation project at GSFC University combining embedded hardware, software intelligence, and human-centered design into an interactive robotic companion.",
         url: "https://github.com/theerthkr"
@@ -120,7 +120,7 @@ window.FOUNDERS = [
       {
         period: "Vadodara, India",
         role: "Software & Mobile Solutions Developer",
-        company: "Lexman Technologies",
+        company: "Vexma Technologies",
         summary: "Delivered commercial technology solutions across mobile applications, client CRM workflows, and billing software."
       },
       {
@@ -132,8 +132,8 @@ window.FOUNDERS = [
       {
         period: "GSFC University",
         role: "Hardware & Applied AI Contributor",
-        company: "GUIITAR Council · SSIP Innovation",
-        summary: "Co-developed the ESRT–ALOU embedded robotics prototype and offline AI software initiatives under the university's SSIP program."
+        company: "SSIP Innovation Program",
+        summary: "Co-developed the ESRT–ALOU embedded robotics prototype and offline AI software initiatives under the Student Startup and Innovation Policy (SSIP)."
       }
     ]
   },
@@ -189,20 +189,20 @@ window.FOUNDERS = [
       {
         period: "Vadodara, India",
         role: "Software & Backend Solutions Developer",
-        company: "Lexman Technologies",
+        company: "Vexma Technologies",
         summary: "Built commercial web, mobile-connected backend, and CRM/billing software tailored to enterprise client operations."
+      },
+      {
+        period: "1 Year · Vadodara",
+        role: "Technical Associate",
+        company: "GUIITAR Council",
+        summary: "Automated internal institutional workflows, reporting pipelines, and technical operations over a one-year tenure."
       },
       {
         period: "Data Analytics",
         role: "Data Analytics Intern",
         company: "IBM SkillsBuild · CSRBOX",
         summary: "Delivered Python-based data analysis and structured reporting workflows focused on commercial decision support."
-      },
-      {
-        period: "GSFC University",
-        role: "Systems & Product Contributor",
-        company: "GUIITAR Council · SSIP Innovation",
-        summary: "Collaborated on ESRT–ALOU, EssentialMoments, and Shigra Khata across embedded prototyping, on-device AI, and commercial SaaS."
       }
     ]
   }
