@@ -4,67 +4,67 @@ window.FOUNDERS = [
     theme: "cobalt",
     name: "Madhav Trivedi",
     shortName: "Madhav Trivedi",
-    role: "Product Systems, AI Simulation & Visual Architecture",
-    bio: "Designs local-first executive software, multi-agent graph simulations, and 3D product pipelines that translate complex systems into clear corporate decisions.",
+    role: "Enterprise Automation, Product Systems & Applied AI",
+    bio: "Works across applied AI automation, local-first software, and human-centered product systems—combining advisory experience at Grant Thornton with digital product and brand delivery.",
     avatar: "https://mahimator.netlify.app/assets/portraits/mahi-formal.webp",
     initials: "MT",
     linkLabel: "mahimator.netlify.app",
     linkUrl: "https://mahimator.netlify.app",
     projects: [
       {
-        title: "GOLDD1080 Executive Suite",
-        domain: "Local-First macOS Software",
+        title: "Intelligent Document Processing",
+        domain: "Enterprise Automation · Applied AI",
         year: "2026",
-        summary: "Privacy-focused macOS application engineered to reduce leadership context-switching and cognitive overhead with zero cloud telemetry.",
+        summary: "Automates extraction, classification, and validation of invoices, purchase orders, and financial documents—reducing manual admin work and feeding structured data into business workflows.",
         url: "https://mahimator.netlify.app"
       },
       {
-        title: "Network Dynamics Simulator",
-        domain: "Graph Theory & AI Modeling",
+        title: "HelloScan",
+        domain: "Computer Vision · Business Data Automation",
         year: "2026",
-        summary: "Evolutionary graph simulation modeling market adoption, organizational fragmentation, and resilience across multi-agent networks.",
+        summary: "Mobile capture solution converting physical business cards into structured, validated digital records for corporate networking, event lead acquisition, and CRM pipelines.",
         url: "https://mahimator.netlify.app"
       },
       {
-        title: "Essential Me Visual Indexing",
-        domain: "On-Device Computer Vision",
+        title: "Essential Me",
+        domain: "On-Device AI · Visual Indexing",
         year: "2026",
-        summary: "Windows desktop utility applying automated AI image analysis to classify and index large libraries of corporate decks and operational captures.",
+        summary: "Local desktop application using computer vision and text-in-image querying to automatically categorize and search large libraries of screenshots, decks, and visual records.",
         url: "https://mahimator.netlify.app"
       },
       {
-        title: "MCHAN Community Architecture",
-        domain: "Platform Systems & Moderation",
+        title: "GOLDD1080",
+        domain: "Digital Systems · Local-First macOS",
         year: "2026",
-        summary: "Discussion platform examining high-throughput anonymous communication patterns, trust boundaries, and governance mechanics at scale.",
+        summary: "Native SwiftUI macOS application uniting task planning, focus workflows, and contextual on-device AI assistance inside a calm, low-overwhelm interface with full local data ownership.",
         url: "https://mahimator.netlify.app"
       },
       {
-        title: "3D Product & Launch Pipeline",
-        domain: "Spatial Visualization & VFX",
+        title: "ESRT–ALOU",
+        domain: "Robotics · Embedded Tech · SSIP / GUIITAR",
         year: "2025",
-        summary: "End-to-end Blender 3D product modeling, real-time environments, and broadcast launch visuals built for enterprise demos and investor rooms.",
+        summary: "Interdisciplinary SSIP innovation project at GSFC University building an interactive emotional-support robotic companion—integrating embedded hardware, software intelligence, and human-centered design.",
         url: "https://mahimator.netlify.app"
       }
     ],
     experience: [
       {
-        period: "2025 – Present",
-        role: "Product & Creative Systems Lead",
-        company: "Enterprise Product Advisory",
-        summary: "Led executive UX prototyping, local-first software design, and interactive 3D launch narratives for B2B product teams."
+        period: "Current",
+        role: "Technology & Advisory",
+        company: "Grant Thornton",
+        summary: "Supporting enterprise client engagements across workflow digitization, structured reporting, and technology-enabled business operations."
       },
       {
-        period: "2024 – 2025",
-        role: "Simulation & Desktop Software Engineer",
-        company: "Applied Modeling Practice",
-        summary: "Built Python graph-simulation tooling and cross-platform desktop applications turning multi-agent models into clear executive visuals."
+        period: "Dubai, UAE",
+        role: "Digital Identity & CRM Solutions",
+        company: "TAPECT",
+        summary: "Worked on NFC/QR corporate identity rollouts, automated event lead capture, and CRM integration workflows for commercial sales teams."
       },
       {
-        period: "2023 – 2024",
-        role: "Full-Stack & Multimedia Technologist",
-        company: "Cross-Platform Digital Studio",
-        summary: "Delivered React and PHP/MySQL web platforms alongside VFX compositing and motion design for multi-channel commercial releases."
+        period: "Vadodara, India",
+        role: "Brand Systems & Digital Design",
+        company: "Spec Studio",
+        summary: "Delivered cohesive brand systems, visual communication, and customer-facing digital experiences for commercial clients."
       }
     ]
   },
