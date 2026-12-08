@@ -1,17 +1,19 @@
 (function () {
-  const founders = window.FOUNDERS_DATA || [];
-  const tabsContainer = document.getElementById("founder-tabs");
+  const founders = window.FOUNDERS || [];
+  const tabsEl = document.getElementById("founder-tabs");
+  const introEl = document.getElementById("founder-intro");
   const panelEl = document.getElementById("founder-panel");
-  const executiveCardEl = document.getElementById("executive-card");
-  const projectsGridEl = document.getElementById("projects-grid");
-  const projectsSubtitleEl = document.getElementById("projects-subtitle");
-  const timelineEl = document.getElementById("experience-timeline");
-  const capabilitiesEl = document.getElementById("capabilities-list");
-  const directLinkEl = document.getElementById("founder-direct-link");
+  const projectsEl = document.getElementById("projects-list");
+  const experienceEl = document.getElementById("experience-list");
+
+  const ARROW_SVG =
+    '<svg class="icon-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/></svg>';
 
   let activeIndex = 0;
+  let tabButtons = [];
+  let indicatorEl = null;
 
-  function escapeHtml(str) {
+  function esc(str) {
     return String(str)
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
@@ -20,195 +22,161 @@
       .replace(/'/g, "&#39;");
   }
 
-  function renderTabs() {
-    tabsContainer.innerHTML = founders
-      .map((f, idx) => {
-        const selected = idx === activeIndex;
-        return `
+  function mountTabs() {
+    tabsEl.innerHTML = founders
+      .map(
+        (f, idx) => `
           <button
             type="button"
             class="founder-tab"
             role="tab"
-            id="tab-${escapeHtml(f.id)}"
-            aria-selected="${selected}"
+            id="tab-${esc(f.id)}"
+            aria-selected="${idx === activeIndex}"
             aria-controls="founder-panel"
-            tabindex="${selected ? "0" : "-1"}"
+            tabindex="${idx === activeIndex ? "0" : "-1"}"
             data-index="${idx}"
           >
-            <span class="tab-avatar-wrap">
-              <img
-                src="${escapeHtml(f.avatar)}"
-                alt="${escapeHtml(f.fullName)}"
-                loading="eager"
-                onerror="this.style.display='none'; this.parentElement.textContent='${escapeHtml(f.initials)}';"
-              />
-            </span>
-            <span class="tab-meta">
-              <span class="tab-name">${escapeHtml(f.shortName)}</span>
-              <span class="tab-badge">${escapeHtml(f.badge)}</span>
-            </span>
-            <span class="tab-swatch" data-swatch="${escapeHtml(f.theme)}" aria-hidden="true"></span>
+            <span class="tab-dot" data-swatch="${esc(f.theme)}" aria-hidden="true"></span>
+            <span>${esc(f.shortName)}</span>
           </button>
-        `;
-      })
-      .join("");
+        `
+      )
+      .join("") + '<span class="tab-indicator" aria-hidden="true"></span>';
 
-    tabsContainer.querySelectorAll(".founder-tab").forEach((btn) => {
+    tabButtons = Array.from(tabsEl.querySelectorAll(".founder-tab"));
+    indicatorEl = tabsEl.querySelector(".tab-indicator");
+
+    tabButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
-        const idx = Number(btn.dataset.index);
-        selectFounder(idx, true);
+        selectFounder(Number(btn.dataset.index), true, true);
       });
+
       btn.addEventListener("keydown", (e) => {
         if (e.key === "ArrowRight") {
           e.preventDefault();
           const next = (activeIndex + 1) % founders.length;
-          selectFounder(next, true);
-          tabsContainer.querySelector(`[data-index="${next}"]`)?.focus();
+          selectFounder(next, true, true);
+          tabButtons[next]?.focus();
         } else if (e.key === "ArrowLeft") {
           e.preventDefault();
           const prev = (activeIndex - 1 + founders.length) % founders.length;
-          selectFounder(prev, true);
-          tabsContainer.querySelector(`[data-index="${prev}"]`)?.focus();
+          selectFounder(prev, true, true);
+          tabButtons[prev]?.focus();
         }
       });
     });
   }
 
-  function renderFounder(founder) {
+  function updateTabIndicator() {
+    if (!tabButtons.length || !indicatorEl) return;
+    const firstTop = tabButtons[0].offsetTop;
+    const wrapped = tabButtons.some((btn) => Math.abs(btn.offsetTop - firstTop) > 4);
+    tabsEl.classList.toggle("is-wrapped", wrapped);
+    if (wrapped) return;
+
+    const activeBtn = tabButtons[activeIndex];
+    if (!activeBtn) return;
+    indicatorEl.style.width = `${activeBtn.offsetWidth}px`;
+    indicatorEl.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
+  }
+
+  function syncTabStates() {
+    tabButtons.forEach((btn, idx) => {
+      const active = idx === activeIndex;
+      btn.setAttribute("aria-selected", String(active));
+      btn.setAttribute("tabindex", active ? "0" : "-1");
+    });
+    updateTabIndicator();
+  }
+
+  function renderFounder(founder, animate) {
     document.body.setAttribute("data-theme", founder.theme);
     panelEl.setAttribute("aria-labelledby", `tab-${founder.id}`);
 
-    // Executive card
-    executiveCardEl.innerHTML = `
-      <div class="portrait-column">
-        <div class="portrait-frame">
-          <img
-            src="${escapeHtml(founder.avatar)}"
-            alt="Portrait of ${escapeHtml(founder.fullName)}"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-          />
-          <span class="portrait-fallback" style="display:none">${escapeHtml(founder.initials)}</span>
-        </div>
-        <div class="portrait-facts">
-          <div class="portrait-fact-row">
-            <span class="portrait-fact-label">Handle</span>
-            <span>${escapeHtml(founder.alias)}</span>
-          </div>
-          <div class="portrait-fact-row">
-            <span class="portrait-fact-label">Base</span>
-            <span>${escapeHtml(founder.location)}</span>
-          </div>
-          <div class="portrait-fact-row">
-            <span class="portrait-fact-label">Focus</span>
-            <span>${escapeHtml(founder.badge)}</span>
-          </div>
-        </div>
+    introEl.innerHTML = `
+      <div class="portrait-box">
+        <img
+          src="${esc(founder.avatar)}"
+          alt="${esc(founder.name)}"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+        />
+        <span class="portrait-initials" style="display:none">${esc(founder.initials)}</span>
       </div>
-
-      <div class="executive-content">
-        <div>
-          <span class="founder-role-pill">${escapeHtml(founder.role)}</span>
-          <h2 class="founder-name">${escapeHtml(founder.fullName)}</h2>
-          <p class="founder-headline">${escapeHtml(founder.headline)}</p>
-          <p class="founder-bio">${escapeHtml(founder.bio)}</p>
-        </div>
-
-        <div class="metrics-row">
-          ${founder.metrics
-            .map(
-              (m) => `
-            <div class="metric-box">
-              <span class="metric-value">${escapeHtml(m.value)}</span>
-              <span class="metric-label">${escapeHtml(m.label)}</span>
-            </div>
-          `
-            )
-            .join("")}
-        </div>
+      <div>
+        <h1 class="founder-name">${esc(founder.name)}</h1>
+        <p class="founder-role">${esc(founder.role)}</p>
+        <p class="founder-bio">${esc(founder.bio)}</p>
+        <a class="founder-external" href="${esc(founder.linkUrl)}" target="_blank" rel="noopener noreferrer">
+          ${esc(founder.linkLabel)} ${ARROW_SVG}
+        </a>
       </div>
     `;
 
-    // Projects
-    projectsSubtitleEl.textContent = `Enterprise solutions inspired by ${founder.shortName}'s shipped engineering & product portfolio.`;
-    projectsGridEl.innerHTML = founder.projects
+    projectsEl.innerHTML = founder.projects
       .map(
         (p) => `
-      <article class="project-card">
-        <div class="project-top">
-          <span class="project-category">${escapeHtml(p.category)}</span>
-          <span class="project-year">${escapeHtml(p.year)}</span>
-        </div>
-        <h3 class="project-title">${escapeHtml(p.title)}</h3>
-        <p class="project-origin">${escapeHtml(p.clientContext)}</p>
-        <p class="project-summary">${escapeHtml(p.summary)}</p>
-        <div class="project-impact">
-          <strong>Enterprise Value</strong>
-          ${escapeHtml(p.impact)}
-        </div>
-        <div class="project-footer">
-          <div class="stack-tags">
-            ${p.stack.map((t) => `<span class="stack-tag">${escapeHtml(t)}</span>`).join("")}
+        <li class="project-row">
+          <div class="project-title-col">
+            <h3 class="project-title">${esc(p.title)}</h3>
+            <span class="project-domain">${esc(p.domain)}</span>
           </div>
-          <a class="project-link" href="${escapeHtml(p.link)}" target="_blank" rel="noopener noreferrer">
-            Inspect Reference Project <span aria-hidden="true">→</span>
-          </a>
-        </div>
-      </article>
-    `
+          <p class="project-summary">${esc(p.summary)}</p>
+          <div class="project-meta">
+            <span class="project-year">${esc(p.year)}</span>
+            <a class="project-link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">
+              View ${ARROW_SVG}
+            </a>
+          </div>
+        </li>
+      `
       )
       .join("");
 
-    // Experience timeline
-    timelineEl.innerHTML = founder.experience
+    experienceEl.innerHTML = founder.experience
       .map(
         (exp) => `
-      <article class="timeline-item">
-        <div class="timeline-header">
-          <h3 class="timeline-role">${escapeHtml(exp.role)}</h3>
-          <span class="timeline-period">${escapeHtml(exp.period)}</span>
-        </div>
-        <p class="timeline-company">${escapeHtml(exp.company)}</p>
-        <p class="timeline-summary">${escapeHtml(exp.summary)}</p>
-      </article>
-    `
+        <li class="exp-row">
+          <span class="exp-period">${esc(exp.period)}</span>
+          <div>
+            <h3 class="exp-role">${esc(exp.role)}</h3>
+            <span class="exp-company">${esc(exp.company)}</span>
+          </div>
+          <p class="exp-summary">${esc(exp.summary)}</p>
+        </li>
+      `
       )
       .join("");
 
-    // Capabilities
-    capabilitiesEl.innerHTML = founder.capabilities
-      .map((cap) => `<li>${escapeHtml(cap)}</li>`)
-      .join("");
-
-    // Direct external profile button
-    directLinkEl.innerHTML = `
-      <a class="direct-btn" href="${escapeHtml(founder.website.url)}" target="_blank" rel="noopener noreferrer">
-        Visit ${escapeHtml(founder.website.label)} <span aria-hidden="true">↗</span>
-      </a>
-    `;
-
-    // Trigger subtle entrance animation
-    panelEl.classList.remove("profile-animate");
-    void panelEl.offsetWidth;
-    panelEl.classList.add("profile-animate");
+    if (animate) {
+      [introEl, panelEl].forEach((el) => {
+        el.classList.remove("is-switching");
+        void el.offsetWidth;
+        el.classList.add("is-switching");
+      });
+    }
   }
 
-  function selectFounder(index, updateHash) {
+  function selectFounder(index, updateHash, animate) {
     if (index < 0 || index >= founders.length) return;
     activeIndex = index;
-    renderTabs();
-    renderFounder(founders[activeIndex]);
+    syncTabStates();
+    renderFounder(founders[activeIndex], animate);
     if (updateHash) {
       history.replaceState(null, "", `#${founders[activeIndex].id}`);
     }
   }
 
-  // Respect URL hash on load (#madhav, #theerth, #chandraveer)
   function initFromHash() {
     const hash = window.location.hash.replace("#", "").toLowerCase();
-    const matchIndex = founders.findIndex((f) => f.id === hash);
-    selectFounder(matchIndex >= 0 ? matchIndex : 0, false);
+    const idx = founders.findIndex((f) => f.id === hash);
+    selectFounder(idx >= 0 ? idx : 0, false, false);
   }
 
+  mountTabs();
   window.addEventListener("hashchange", initFromHash);
+  window.addEventListener("resize", updateTabIndicator);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(updateTabIndicator);
+  }
   initFromHash();
 })();

@@ -1,0 +1,380 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T14:25:00Z",
+  "title": "Design System: Madhav Trivedi · Theerth KR · Chandraveer Singh Solanki",
+  "extensions": {
+    "colorMeta": {
+      "cobalt-pigment": {
+        "role": "primary",
+        "displayName": "Cobalt Pigment",
+        "canonical": "#1b4fd8",
+        "tonalRamp": [
+          "oklch(20% 0.08 262)",
+          "oklch(30% 0.14 262)",
+          "oklch(40% 0.19 262)",
+          "oklch(49% 0.22 262)",
+          "oklch(58% 0.19 262)",
+          "oklch(70% 0.13 262)",
+          "oklch(83% 0.07 262)",
+          "oklch(95% 0.02 262)"
+        ]
+      },
+      "cobalt-deep": {
+        "role": "primary",
+        "displayName": "Cobalt Deep",
+        "canonical": "#12379c",
+        "tonalRamp": [
+          "oklch(16% 0.07 262)",
+          "oklch(25% 0.12 262)",
+          "oklch(35% 0.17 262)",
+          "oklch(44% 0.18 262)",
+          "oklch(55% 0.15 262)",
+          "oklch(68% 0.11 262)",
+          "oklch(82% 0.05 262)",
+          "oklch(94% 0.02 262)"
+        ]
+      },
+      "emerald-pigment": {
+        "role": "secondary",
+        "displayName": "Emerald Pigment",
+        "canonical": "#046c4e",
+        "tonalRamp": [
+          "oklch(17% 0.05 164)",
+          "oklch(27% 0.08 164)",
+          "oklch(38% 0.10 164)",
+          "oklch(48% 0.12 164)",
+          "oklch(60% 0.11 164)",
+          "oklch(73% 0.08 164)",
+          "oklch(85% 0.05 164)",
+          "oklch(95% 0.02 164)"
+        ]
+      },
+      "emerald-deep": {
+        "role": "secondary",
+        "displayName": "Emerald Deep",
+        "canonical": "#034d38",
+        "tonalRamp": [
+          "oklch(15% 0.04 164)",
+          "oklch(23% 0.06 164)",
+          "oklch(33% 0.08 164)",
+          "oklch(42% 0.09 164)",
+          "oklch(54% 0.08 164)",
+          "oklch(68% 0.06 164)",
+          "oklch(83% 0.04 164)",
+          "oklch(95% 0.01 164)"
+        ]
+      },
+      "crimson-pigment": {
+        "role": "tertiary",
+        "displayName": "Berry-Crimson Pigment",
+        "canonical": "#b0174b",
+        "tonalRamp": [
+          "oklch(18% 0.07 6)",
+          "oklch(28% 0.12 6)",
+          "oklch(38% 0.17 6)",
+          "oklch(47% 0.20 6)",
+          "oklch(58% 0.17 6)",
+          "oklch(71% 0.12 6)",
+          "oklch(84% 0.06 6)",
+          "oklch(95% 0.02 6)"
+        ]
+      },
+      "crimson-deep": {
+        "role": "tertiary",
+        "displayName": "Berry-Crimson Deep",
+        "canonical": "#7f0f36",
+        "tonalRamp": [
+          "oklch(15% 0.06 6)",
+          "oklch(24% 0.10 6)",
+          "oklch(33% 0.14 6)",
+          "oklch(42% 0.16 6)",
+          "oklch(54% 0.13 6)",
+          "oklch(68% 0.09 6)",
+          "oklch(82% 0.05 6)",
+          "oklch(94% 0.02 6)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Pure White Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(18% 0 0)",
+          "oklch(30% 0 0)",
+          "oklch(45% 0 0)",
+          "oklch(60% 0 0)",
+          "oklch(75% 0 0)",
+          "oklch(86% 0 0)",
+          "oklch(94% 0 0)",
+          "oklch(100% 0 0)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Deep Charcoal Ink",
+        "canonical": "#111318",
+        "tonalRamp": [
+          "oklch(15% 0.01 264)",
+          "oklch(24% 0.01 264)",
+          "oklch(36% 0.01 264)",
+          "oklch(48% 0.01 264)",
+          "oklch(62% 0.01 264)",
+          "oklch(76% 0.01 264)",
+          "oklch(88% 0.005 264)",
+          "oklch(96% 0.003 264)"
+        ]
+      },
+      "ink-body": {
+        "role": "neutral",
+        "displayName": "Slate Body Ink",
+        "canonical": "#3c424f",
+        "tonalRamp": [
+          "oklch(17% 0.015 262)",
+          "oklch(27% 0.02 262)",
+          "oklch(38% 0.024 262)",
+          "oklch(50% 0.022 262)",
+          "oklch(63% 0.018 262)",
+          "oklch(76% 0.013 262)",
+          "oklch(88% 0.008 262)",
+          "oklch(96% 0.004 262)"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Muted Graphite",
+        "canonical": "#5c6373",
+        "tonalRamp": [
+          "oklch(18% 0.015 262)",
+          "oklch(29% 0.02 262)",
+          "oklch(40% 0.024 262)",
+          "oklch(50% 0.026 262)",
+          "oklch(63% 0.02 262)",
+          "oklch(76% 0.014 262)",
+          "oklch(88% 0.008 262)",
+          "oklch(96% 0.004 262)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline Rule",
+        "canonical": "#e2e5ec",
+        "tonalRamp": [
+          "oklch(20% 0.008 262)",
+          "oklch(32% 0.01 262)",
+          "oklch(45% 0.012 262)",
+          "oklch(58% 0.012 262)",
+          "oklch(72% 0.012 262)",
+          "oklch(83% 0.011 262)",
+          "oklch(92% 0.01 262)",
+          "oklch(97% 0.005 262)"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Strong Neutral Rule",
+        "canonical": "#c8cedb",
+        "tonalRamp": [
+          "oklch(19% 0.01 262)",
+          "oklch(30% 0.013 262)",
+          "oklch(43% 0.016 262)",
+          "oklch(56% 0.017 262)",
+          "oklch(70% 0.017 262)",
+          "oklch(81% 0.016 262)",
+          "oklch(90% 0.012 262)",
+          "oklch(96% 0.006 262)"
+        ]
+      },
+      "pigment-soft": {
+        "role": "neutral",
+        "displayName": "Pigment Soft White",
+        "canonical": "rgba(255, 255, 255, 0.93)",
+        "tonalRamp": [
+          "rgba(255, 255, 255, 0.14)",
+          "rgba(255, 255, 255, 0.28)",
+          "rgba(255, 255, 255, 0.44)",
+          "rgba(255, 255, 255, 0.62)",
+          "rgba(255, 255, 255, 0.78)",
+          "rgba(255, 255, 255, 0.88)",
+          "rgba(255, 255, 255, 0.93)",
+          "rgba(255, 255, 255, 1)"
+        ]
+      },
+      "pigment-faint": {
+        "role": "neutral",
+        "displayName": "Pigment Faint White",
+        "canonical": "rgba(255, 255, 255, 0.85)",
+        "tonalRamp": [
+          "rgba(255, 255, 255, 0.12)",
+          "rgba(255, 255, 255, 0.24)",
+          "rgba(255, 255, 255, 0.40)",
+          "rgba(255, 255, 255, 0.58)",
+          "rgba(255, 255, 255, 0.72)",
+          "rgba(255, 255, 255, 0.85)",
+          "rgba(255, 255, 255, 0.93)",
+          "rgba(255, 255, 255, 1)"
+        ]
+      },
+      "pigment-rule": {
+        "role": "neutral",
+        "displayName": "Pigment Hairline",
+        "canonical": "rgba(255, 255, 255, 0.28)",
+        "tonalRamp": [
+          "rgba(255, 255, 255, 0.08)",
+          "rgba(255, 255, 255, 0.18)",
+          "rgba(255, 255, 255, 0.28)",
+          "rgba(255, 255, 255, 0.42)",
+          "rgba(255, 255, 255, 0.58)",
+          "rgba(255, 255, 255, 0.74)",
+          "rgba(255, 255, 255, 0.88)",
+          "rgba(255, 255, 255, 1)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Active founder full name inside the saturated monolith band."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Primary white-sheet section headings (Projects, Work Experience)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project row titles (20px) and work experience role titles (18px)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Executive biography and plain-language project/experience summaries capped at 60ch–64ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Tabular-numeral years, experience periods, domain labels, inline action links, and footer links."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Exponential ease-out for monolith theme transitions, switch reveals, and link micro-interactions."
+      },
+      {
+        "name": "duration-theme",
+        "value": "280ms",
+        "purpose": "Full-width monolith background, sheet pigment accent, and sliding tab-indicator transform/width transition on founder switch."
+      },
+      {
+        "name": "duration-reveal",
+        "value": "260ms",
+        "purpose": "Subtle vertical content reveal (opacity 0.35 to 1, translateY 6px to 0) when switching founders."
+      },
+      {
+        "name": "duration-micro",
+        "value": "180ms",
+        "purpose": "Tab hover color, swatch dot scale, underline color, and diagonal arrow nudge."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "860px"
+      },
+      {
+        "name": "mobile",
+        "value": "560px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Founder Toggle Rail",
+      "kind": "nav",
+      "refersTo": "founder-tab",
+      "description": "Primary three-founder horizontal tablist on the saturated monolith band with pigment swatch dots and a persistent sliding 3px active indicator.",
+      "html": "<div class=\"ds-monolith-surface\"><nav class=\"ds-founder-nav\" role=\"tablist\" aria-label=\"Founders\"><button type=\"button\" class=\"ds-founder-tab\" role=\"tab\" aria-selected=\"true\"><span class=\"ds-tab-dot ds-swatch-cobalt\" aria-hidden=\"true\"></span><span>Madhav Trivedi</span></button><button type=\"button\" class=\"ds-founder-tab\" role=\"tab\" aria-selected=\"false\"><span class=\"ds-tab-dot ds-swatch-emerald\" aria-hidden=\"true\"></span><span>Theerth KR</span></button><button type=\"button\" class=\"ds-founder-tab\" role=\"tab\" aria-selected=\"false\"><span class=\"ds-tab-dot ds-swatch-crimson\" aria-hidden=\"true\"></span><span>Chandraveer Solanki</span></button><span class=\"ds-tab-indicator\" aria-hidden=\"true\"></span></nav></div>",
+      "css": ".ds-monolith-surface { background: var(--pigment, #1b4fd8); padding: 20px 24px 0; } .ds-founder-nav { position: relative; display: flex; align-items: center; gap: 8px 36px; flex-wrap: wrap; border-bottom: 1px solid var(--pigment-rule, rgba(255,255,255,0.28)); padding-bottom: 18px; } .ds-founder-tab { appearance: none; border: 0; background: transparent; padding: 6px 0 10px; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; color: var(--pigment-faint, rgba(255,255,255,0.85)); position: relative; transition: color 180ms cubic-bezier(0.16,1,0.3,1); } .ds-founder-tab:hover { color: var(--pigment-ink, #ffffff); } .ds-founder-tab[aria-selected='true'] { color: var(--pigment-ink, #ffffff); font-weight: 800; } .ds-tab-indicator { position: absolute; left: 0; bottom: -1px; width: 148px; height: 3px; background: var(--pigment-ink, #ffffff); pointer-events: none; transition: transform 280ms cubic-bezier(0.16,1,0.3,1), width 280ms cubic-bezier(0.16,1,0.3,1), opacity 180ms cubic-bezier(0.16,1,0.3,1); } .ds-founder-tab:focus-visible { outline: 2px solid var(--pigment-ink, #ffffff); outline-offset: 6px; border-radius: 3px; } .ds-tab-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; border: 1.5px solid rgba(255,255,255,0.55); transition: transform 180ms cubic-bezier(0.16,1,0.3,1), border-color 180ms cubic-bezier(0.16,1,0.3,1); } .ds-swatch-cobalt { background: #1b4fd8; } .ds-swatch-emerald { background: #046c4e; } .ds-swatch-crimson { background: #b0174b; } .ds-founder-tab[aria-selected='true'] .ds-tab-dot { background: var(--pigment-ink, #ffffff); border-color: var(--pigment-ink, #ffffff); transform: scale(1.1); }"
+    },
+    {
+      "name": "Monolith Founder Intro",
+      "kind": "custom",
+      "refersTo": "monolith-band",
+      "description": "Full-bleed saturated founder header pairing the portrait frame with display name, role, bio, and external profile link.",
+      "html": "<div class=\"ds-monolith-intro\"><div class=\"ds-portrait-box\"><span class=\"ds-portrait-initials\">MT</span></div><div><h1 class=\"ds-founder-name\">Madhav Trivedi</h1><p class=\"ds-founder-role\">Product Systems, AI Simulation &amp; Visual Architecture</p><p class=\"ds-founder-bio\">Designs local-first executive software, multi-agent graph simulations, and 3D product pipelines that translate complex systems into clear corporate decisions.</p><a class=\"ds-founder-external\" href=\"#\">mahimator.netlify.app <svg class=\"ds-icon-arrow\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4.5 11.5L11.5 4.5M5.5 4.5h6v6\"/></svg></a></div></div>",
+      "css": ".ds-monolith-intro { background: var(--pigment, #1b4fd8); color: var(--pigment-ink, #ffffff); padding: 28px 24px 36px; display: grid; grid-template-columns: 164px 1fr; gap: 36px; align-items: center; } .ds-portrait-box { width: 164px; height: 184px; border-radius: 6px; background: var(--pigment-deep, #12379c); border: 1.5px solid var(--pigment-rule, rgba(255,255,255,0.28)); display: grid; place-items: center; } .ds-portrait-initials { font-family: 'Bricolage Grotesque', sans-serif; font-size: 46px; font-weight: 800; color: var(--pigment-ink, #ffffff); letter-spacing: -0.02em; } .ds-founder-name { margin: 0 0 8px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; font-weight: 800; line-height: 1.02; letter-spacing: -0.03em; color: var(--pigment-ink, #ffffff); } .ds-founder-role { margin: 0 0 12px; font-family: 'Source Sans 3', sans-serif; font-size: 18px; font-weight: 600; color: var(--pigment-ink, #ffffff); opacity: 0.94; } .ds-founder-bio { margin: 0 0 18px; font-family: 'Source Sans 3', sans-serif; font-size: 17px; line-height: 1.55; color: var(--pigment-soft, rgba(255,255,255,0.93)); max-width: 64ch; } .ds-founder-external { display: inline-flex; align-items: center; gap: 7px; font-family: 'Source Sans 3', sans-serif; font-size: 15px; font-weight: 600; color: var(--pigment-ink, #ffffff); text-decoration: underline; text-decoration-color: var(--pigment-rule, rgba(255,255,255,0.28)); text-underline-offset: 5px; transition: text-decoration-color 180ms cubic-bezier(0.16,1,0.3,1); } .ds-founder-external:hover { text-decoration-color: var(--pigment-ink, #ffffff); } .ds-founder-external:focus-visible { outline: 2px solid var(--pigment-ink, #ffffff); outline-offset: 4px; border-radius: 3px; } .ds-icon-arrow { width: 15px; height: 15px; transition: transform 180ms cubic-bezier(0.16,1,0.3,1); } .ds-founder-external:hover .ds-icon-arrow { transform: translate(2px, -2px); }"
+    },
+    {
+      "name": "Project Hairline Row",
+      "kind": "card",
+      "refersTo": "project-row",
+      "description": "Flat 3-column baseline-aligned project row separated by 1px neutral hairlines instead of cards.",
+      "html": "<div class=\"ds-project-row\"><div class=\"ds-project-title-col\"><h3 class=\"ds-project-title\">GOLDD1080 Executive Suite</h3><span class=\"ds-project-domain\">Local-First macOS Software</span></div><p class=\"ds-project-summary\">Privacy-focused macOS application engineered to reduce leadership context-switching and cognitive overhead with zero cloud telemetry.</p><div class=\"ds-project-meta\"><span class=\"ds-project-year\">2026</span><a class=\"ds-project-link\" href=\"#\">View <svg class=\"ds-row-arrow\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4.5 11.5L11.5 4.5M5.5 4.5h6v6\"/></svg></a></div></div>",
+      "css": ".ds-project-row { background: var(--paper, #ffffff); display: grid; grid-template-columns: minmax(200px, 280px) 1fr auto; gap: 12px 32px; align-items: baseline; padding: 22px 0; border-top: 1px solid var(--rule, #e2e5ec); border-bottom: 1px solid var(--rule, #e2e5ec); } .ds-project-title-col { display: flex; flex-direction: column; gap: 3px; } .ds-project-title { margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; color: var(--ink, #111318); } .ds-project-domain { font-family: 'Source Sans 3', sans-serif; font-size: 14px; font-weight: 600; color: var(--pigment, #1b4fd8); } .ds-project-summary { margin: 0; font-family: 'Source Sans 3', sans-serif; font-size: 16.5px; line-height: 1.55; color: var(--ink-body, #3c424f); max-width: 60ch; } .ds-project-meta { display: flex; align-items: center; gap: 16px; white-space: nowrap; } .ds-project-year { font-family: 'Source Sans 3', sans-serif; font-size: 14.5px; font-weight: 600; color: var(--ink-muted, #5c6373); font-variant-numeric: tabular-nums; } .ds-project-link { display: inline-flex; align-items: center; gap: 4px; font-family: 'Source Sans 3', sans-serif; font-size: 14.5px; font-weight: 600; color: var(--pigment, #1b4fd8); text-decoration: none; text-underline-offset: 4px; } .ds-project-link:hover { text-decoration: underline; } .ds-project-link:focus-visible { outline: 2px solid var(--pigment, #1b4fd8); outline-offset: 4px; border-radius: 3px; } .ds-row-arrow { width: 15px; height: 15px; transition: transform 180ms cubic-bezier(0.16,1,0.3,1); } .ds-project-link:hover .ds-row-arrow { transform: translate(2px, -2px); }"
+    },
+    {
+      "name": "Experience Hairline Row",
+      "kind": "card",
+      "refersTo": "experience-row",
+      "description": "Flat 3-column work experience row pairing a tabular-numeral period column with role, company, and summary.",
+      "html": "<div class=\"ds-exp-row\"><span class=\"ds-exp-period\">2025 – Present</span><div><h3 class=\"ds-exp-role\">Lead Mobile &amp; On-Device AI Engineer</h3><span class=\"ds-exp-company\">Privacy-First Enterprise Systems</span></div><p class=\"ds-exp-summary\">Architected air-gapped semantic search pipelines using local neural embeddings so field teams can run AI without cloud data exposure.</p></div>",
+      "css": ".ds-exp-row { background: var(--paper, #ffffff); display: grid; grid-template-columns: 160px minmax(200px, 260px) 1fr; gap: 10px 32px; align-items: baseline; padding: 20px 0; border-top: 1px solid var(--rule, #e2e5ec); border-bottom: 1px solid var(--rule, #e2e5ec); } .ds-exp-period { font-family: 'Source Sans 3', sans-serif; font-size: 14.5px; font-weight: 600; color: var(--pigment, #046c4e); font-variant-numeric: tabular-nums; } .ds-exp-role { margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 18px; font-weight: 700; line-height: 1.25; color: var(--ink, #111318); } .ds-exp-company { display: block; margin-top: 2px; font-family: 'Source Sans 3', sans-serif; font-size: 14.5px; color: var(--ink-muted, #5c6373); } .ds-exp-summary { margin: 0; font-family: 'Source Sans 3', sans-serif; font-size: 16px; line-height: 1.55; color: var(--ink-body, #3c424f); max-width: 60ch; }"
+    },
+    {
+      "name": "Inline Action Link",
+      "kind": "button",
+      "refersTo": "inline-action-link",
+      "description": "Pigment-tinted inline action link with diagonal SVG arrow used in project rows to keep the white sheet free of button chrome.",
+      "html": "<a class=\"ds-action-link\" href=\"#\">View <svg class=\"ds-action-arrow\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4.5 11.5L11.5 4.5M5.5 4.5h6v6\"/></svg></a>",
+      "css": ".ds-action-link { display: inline-flex; align-items: center; gap: 4px; font-family: 'Source Sans 3', sans-serif; font-size: 14.5px; font-weight: 600; color: var(--pigment, #1b4fd8); text-decoration: none; text-underline-offset: 4px; transition: color 280ms cubic-bezier(0.16,1,0.3,1); } .ds-action-link:hover { text-decoration: underline; } .ds-action-link:focus-visible { outline: 2px solid var(--pigment, #1b4fd8); outline-offset: 4px; border-radius: 3px; } .ds-action-arrow { width: 15px; height: 15px; transition: transform 180ms cubic-bezier(0.16,1,0.3,1); } .ds-action-link:hover .ds-action-arrow { transform: translate(2px, -2px); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Color-Block Monolith",
+    "overview": "This visual system pairs one full-width, high-saturation pigment band with a quiet, hairline-ruled pure white sheet below. The top monolith owns identity and primary navigation—switching cleanly among three saturated, moderate-luminance founder pigments (Cobalt, Emerald, and Berry-Crimson) without ever washing into pastel or straining into neon. Below the fold line, the document drops all color fills and lets crisp 1px neutral rules and disciplined negative space carry dense executive information with zero visual noise.\n\nBuilt for corporate investors and pitch evaluators scanning three founders in under a minute, the system refuses decorative containers, card grids, metric boxes, pill clouds, and drop shadows. Structure is communicated strictly through spatial alignment, typographic contrast between expressive display headings and clean humanist body copy, and a single active founder pigment that links the top monolith to subtle domain, period, and link accents on the white sheet.",
+    "keyCharacteristics": [
+      "Full-width saturated pigment monolith (280ms exponential ease-out theme switch) paired with a pure white paper sheet (#ffffff).",
+      "Three distinct, high-saturation, balanced-luminance founder pigments—Cobalt, Emerald, and Berry-Crimson—with no pastel tints or neon glows.",
+      "Flat, zero-shadow architecture using 1px hairline rules (#e2e5ec) and modular multi-column rows instead of cards or pills.",
+      "High-contrast type pairing of Bricolage Grotesque display headings and Source Sans 3 body copy with tabular-nums on years and date ranges."
+    ],
+    "rules": [
+      {
+        "name": "The One-Pigment-At-A-Time Rule",
+        "body": "Only the active founder's pigment appears across the monolith background and sheet text accents (--pigment). The other two pigments appear solely inside their 9px navigation swatch dots so the page never becomes a multi-color patchwork.",
+        "section": "colors"
+      },
+      {
+        "name": "The Controlled-Luminance Rule",
+        "body": "Every founder pigment must maintain crisp white-ink legibility inside the monolith and clear contrast on pure white paper for 14px–14.5px semibold labels. Never dilute pigments into pastel fills or push them into neon luminance.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular-Numerals Rule",
+        "body": "Every year (2026) and experience date range (2025 – Present) uses font-variant-numeric: tabular-nums so vertical columns of dates align cleanly down the hairline sheet.",
+        "section": "typography"
+      },
+      {
+        "name": "The Short-Measure Rule",
+        "body": "Narrative paragraphs on both the monolith (max-width: 64ch) and the white sheet (max-width: 60ch) are strictly capped to preserve rapid horizontal scanning.",
+        "section": "typography"
+      },
+      {
+        "name": "The Zero-Shadow Rule",
+        "body": "Never apply box-shadow or elevation overlays to portraits, rows, or controls. Separation is achieved by color-block contrast or 1px hairlines alone.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep the page split into one full-width saturated pigment monolith on top and a pure white (#ffffff) hairline-ruled sheet below.",
+      "Do use Bricolage Grotesque for all headings, founder names, and navigation tabs, and Source Sans 3 with tabular-nums for body copy, years, and date ranges.",
+      "Do use 1px solid #e2e5ec horizontal hairlines and multi-column baseline grids to separate projects and experience entries.",
+      "Do preserve prefers-reduced-motion: reduce support and 2px high-contrast :focus-visible outlines on every interactive element."
+    ],
+    "donts": [
+      "Don't wrap projects, work experience, or bios in cards, tinted boxes, pill/badge clouds, or metric stat tiles.",
+      "Don't add box-shadow elevation, backdrop blurs, gradients, or eyebrow/kicker labels above headings.",
+      "Don't mix multiple founder pigments into the same view outside the 9px navigation swatch dots, or desaturate the pigments into pastels.",
+      "Don't invent a studio or company brand title; always title the portfolio using the three founders' names only."
+    ]
+  }
+}

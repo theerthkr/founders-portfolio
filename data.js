@@ -1,290 +1,202 @@
-// Founder data grounded in each founder's real projects,
-// framed for corporate investors and enterprise stakeholders.
-
-window.FOUNDERS_DATA = [
+window.FOUNDERS = [
   {
     id: "madhav",
     theme: "cobalt",
+    name: "Madhav Trivedi",
     shortName: "Madhav Trivedi",
-    fullName: "Madhav Trivedi",
-    alias: "Mahimator",
-    role: "Co-Founder · Product Experience, Simulation & Creative Systems",
-    badge: "Product & Simulation",
-    location: "Kampala, Uganda · Global",
-    education: "BCA, GSFC University",
+    role: "Product Systems, AI Simulation & Visual Architecture",
+    bio: "Designs local-first executive software, multi-agent graph simulations, and 3D product pipelines that translate complex systems into clear corporate decisions.",
     avatar: "https://mahimator.netlify.app/assets/portraits/mahi-formal.webp",
     initials: "MT",
-    website: {
-      label: "mahimator.netlify.app",
-      url: "https://mahimator.netlify.app"
-    },
-    headline: "Translating complex technical systems into intuitive executive products and visual simulations.",
-    bio: "Multidisciplinary product architect working at the intersection of human-computer interaction, agent-based AI simulation, and enterprise product visualization. Specializes in bridging technical engineering teams and executive stakeholders through local-first software, interactive modeling, and high-trust digital experiences.",
-    metrics: [
-      { value: "4+", label: "Enterprise Product Domains" },
-      { value: "Local-First", label: "Privacy Architecture Focus" },
-      { value: "3D · AI · UX", label: "Cross-Medium Delivery" }
-    ],
+    linkLabel: "mahimator.netlify.app",
+    linkUrl: "https://mahimator.netlify.app",
     projects: [
       {
-        title: "GOLDD1080 — Executive Cognitive Load Suite",
-        category: "Enterprise Productivity · macOS",
+        title: "GOLDD1080 Executive Suite",
+        domain: "Local-First macOS Software",
         year: "2026",
-        clientContext: "Inspired by GOLDD1080 (Local-First Software)",
-        summary: "A privacy-focused, local-first macOS desktop application engineered to reduce context-switching overhead and streamline executive decision workflows without cloud telemetry.",
-        impact: "Designed for leadership teams requiring distraction-free focus management with 100% local data residency.",
-        stack: ["macOS Native", "Local-First Storage", "UX Systems", "Cognitive Workflow"],
-        link: "https://mahimator.netlify.app"
+        summary: "Privacy-focused macOS application engineered to reduce leadership context-switching and cognitive overhead with zero cloud telemetry.",
+        url: "https://mahimator.netlify.app"
       },
       {
-        title: "Network Dynamics & Belief Propagation Simulator",
-        category: "AI Simulation · Strategic Modeling",
+        title: "Network Dynamics Simulator",
+        domain: "Graph Theory & AI Modeling",
         year: "2026",
-        clientContext: "Inspired by Neural God Sim (Graph Theory & AI)",
-        summary: "An evolutionary graph-theory simulation engine modeling adoption curves, organizational fragmentation, and emergent network resilience across complex multi-agent ecosystems.",
-        impact: "Demonstrates how structured networks scale, fracture, and stabilize—applicable to market adoption modeling and enterprise risk scenarios.",
-        stack: ["Python", "NetworkX", "Graph Theory", "Agent-Based Simulation"],
-        link: "https://mahimator.netlify.app"
+        summary: "Evolutionary graph simulation modeling market adoption, organizational fragmentation, and resilience across multi-agent networks.",
+        url: "https://mahimator.netlify.app"
       },
       {
-        title: "Essential Me — Visual Asset Intelligence",
-        category: "Computer Vision · Desktop Automation",
+        title: "Essential Me Visual Indexing",
+        domain: "On-Device Computer Vision",
         year: "2026",
-        clientContext: "Inspired by Essential Me (AI Desktop Tooling)",
-        summary: "A Windows desktop utility applying automated AI image analysis to classify, tag, and index large unstructured libraries of screenshots, decks, and operational captures.",
-        impact: "Eliminates manual knowledge-base sorting for research, QA, and corporate product teams.",
-        stack: ["Python", "PyTorch", "Computer Vision", "Windows Desktop"],
-        link: "https://mahimator.netlify.app"
+        summary: "Windows desktop utility applying automated AI image analysis to classify and index large libraries of corporate decks and operational captures.",
+        url: "https://mahimator.netlify.app"
       },
       {
-        title: "Enterprise 3D Visualization & Media Pipeline",
-        category: "Spatial Design · Brand Systems",
-        year: "2025–2026",
-        clientContext: "Inspired by Mahimator 3D, VFX & Interactive Archive",
-        summary: "End-to-end 3D product modeling, real-time interactive environments, and broadcast-grade visual storytelling built for product launches and investor communications.",
-        impact: "Unifies brand identity, product demos, and interactive prototypes under a single creative-technical pipeline.",
-        stack: ["Blender 3D", "DaVinci Resolve", "Godot", "React / WebGL"],
-        link: "https://mahimator.netlify.app"
+        title: "MCHAN Community Architecture",
+        domain: "Platform Systems & Moderation",
+        year: "2026",
+        summary: "Discussion platform examining high-throughput anonymous communication patterns, trust boundaries, and governance mechanics at scale.",
+        url: "https://mahimator.netlify.app"
+      },
+      {
+        title: "3D Product & Launch Pipeline",
+        domain: "Spatial Visualization & VFX",
+        year: "2025",
+        summary: "End-to-end Blender 3D product modeling, real-time environments, and broadcast launch visuals built for enterprise demos and investor rooms.",
+        url: "https://mahimator.netlify.app"
       }
     ],
     experience: [
       {
         period: "2025 – Present",
-        role: "Product & Creative Systems Lead (Advisory)",
-        company: "Enterprise Product & Digital Media Practice",
-        summary: "Led end-to-end product architecture, executive UX prototypes, and interactive 3D visual narratives for B2B software launches and investor pitch decks."
+        role: "Product & Creative Systems Lead",
+        company: "Enterprise Product Advisory",
+        summary: "Led executive UX prototyping, local-first software design, and interactive 3D launch narratives for B2B product teams."
       },
       {
         period: "2024 – 2025",
-        role: "Interactive Systems & Simulation Developer",
-        company: "Applied Modeling & Desktop Tooling",
-        summary: "Architected local-first productivity software (macOS/Windows) and Python-based graph simulations translating complex multi-agent behavior into clear executive visuals."
+        role: "Simulation & Desktop Software Engineer",
+        company: "Applied Modeling Practice",
+        summary: "Built Python graph-simulation tooling and cross-platform desktop applications turning multi-agent models into clear executive visuals."
       },
       {
         period: "2023 – 2024",
         role: "Full-Stack & Multimedia Technologist",
         company: "Cross-Platform Digital Studio",
-        summary: "Delivered React, PHP/MySQL web platforms alongside motion design, VFX compositing, and sound production for multi-channel brand campaigns."
+        summary: "Delivered React and PHP/MySQL web platforms alongside VFX compositing and motion design for multi-channel commercial releases."
       }
-    ],
-    capabilities: [
-      "Product Strategy & UX",
-      "Python & PyTorch",
-      "Graph & Network Simulation",
-      "React & JavaScript",
-      "Local-First Desktop Apps",
-      "Blender 3D & VFX",
-      "Executive Storytelling"
     ]
   },
   {
     id: "theerth",
     theme: "emerald",
+    name: "Theerth KR",
     shortName: "Theerth KR",
-    fullName: "Theerth KR",
-    alias: "@theerthkr",
-    role: "Co-Founder · On-Device AI, Mobile Systems & Edge Engineering",
-    badge: "Applied AI & Edge",
-    location: "India · Remote Enterprise",
-    education: "Software & Embedded Systems",
+    role: "On-Device AI, Mobile Systems & Embedded Engineering",
+    bio: "Builds zero-cloud AI search engines, GST financial compliance software, and deterministic edge hardware for privacy-sensitive enterprise environments.",
     avatar: "https://avatars.githubusercontent.com/u/142710502?v=4",
     initials: "TK",
-    website: {
-      label: "github.com/theerthkr",
-      url: "https://github.com/theerthkr"
-    },
-    headline: "Building zero-cloud AI engines, compliant financial tooling, and deterministic edge hardware.",
-    bio: "Systems-focused engineer specializing in privacy-preserving on-device machine learning, native Android architecture, and embedded control firmware. Builds enterprise software that operates reliably in air-gapped, low-latency, and compliance-sensitive environments.",
-    metrics: [
-      { value: "100%", label: "Offline On-Device AI Inference" },
-      { value: "Zero Egress", label: "Data Sovereignty Standard" },
-      { value: "Edge → App", label: "Full Vertical Engineering" }
-    ],
+    linkLabel: "github.com/theerthkr",
+    linkUrl: "https://github.com/theerthkr",
     projects: [
       {
-        title: "EssentialMoments — Zero-Cloud Semantic Visual Search",
-        category: "On-Device AI · Privacy Compliance",
+        title: "EssentialMoments Semantic Search",
+        domain: "On-Device AI · Android",
         year: "2026",
-        clientContext: "github.com/theerthkr/EssentialMoments",
-        summary: "An offline-first Android media intelligence engine powered by local CLIP neural embeddings and on-device vector search—enabling natural-language retrieval across thousands of images with zero cloud transmission.",
-        impact: "Solves enterprise data-sovereignty and GDPR/compliance barriers for field teams handling sensitive visual records.",
-        stack: ["Kotlin", "CLIP Neural Embeddings", "Vector Search", "On-Device ML"],
-        link: "https://github.com/theerthkr/EssentialMoments"
+        summary: "100% offline Android visual search engine powered by local CLIP neural embeddings and vector indexing—enabling natural-language retrieval with zero cloud egress.",
+        url: "https://github.com/theerthkr/EssentialMoments"
       },
       {
-        title: "Shigra Khata — Enterprise GST Billing & Ledger SaaS",
-        category: "FinTech · Regulatory Compliance",
-        year: "2025–2026",
-        clientContext: "github.com/theerthkr/shigra-khata",
-        summary: "A streamlined GST invoicing, tax ledger, and automated financial compliance SaaS designed to reduce reconciliation errors and accelerate billing cycles for growing commercial enterprises.",
-        impact: "Standardizes tax-compliant invoice generation and audit readiness for high-volume SMB and mid-market accounts.",
-        stack: ["FinTech SaaS", "GST Compliance", "Automated Ledgers", "Web Architecture"],
-        link: "https://github.com/theerthkr/shigra-khata"
+        title: "Shigra Khata GST Billing SaaS",
+        domain: "FinTech & Tax Compliance",
+        year: "2026",
+        summary: "Automated GST invoicing, structured ledger tracking, and reconciliation software designed to eliminate billing errors for commercial enterprises.",
+        url: "https://github.com/theerthkr/shigra-khata"
       },
       {
-        title: "MicroPP — Autonomous Edge Control & PID Navigation",
-        category: "Embedded Systems · Industrial IoT",
+        title: "MicroPP Autonomous Edge Control",
+        domain: "Embedded Firmware · ESP32",
         year: "2026",
-        clientContext: "github.com/theerthkr/micropp",
-        summary: "Real-time C++ firmware for autonomous ESP32 robotic navigation featuring sensor calibration, real-time path optimization, and high-speed closed-loop PID motor control.",
-        impact: "Directly translates to warehouse AGV routing, deterministic telemetry hardware, and low-power industrial edge devices.",
-        stack: ["C++", "ESP32", "PID Control", "Sensor Fusion", "PlatformIO"],
-        link: "https://github.com/theerthkr/micropp"
+        summary: "Real-time C++ robotics firmware implementing sensor calibration, path optimization, and closed-loop PID motor control for autonomous navigation.",
+        url: "https://github.com/theerthkr/micropp"
       },
       {
-        title: "SkillForge — Resilient Mobile Workforce Learning",
-        category: "Enterprise Mobile · Jetpack Compose",
+        title: "SkillForge Workforce Mobile",
+        domain: "Enterprise Android · Compose",
         year: "2026",
-        clientContext: "github.com/theerthkr/SkillForge",
-        summary: "A lightweight, 3-screen native Android training platform architected around single-payload JSON ingestion and instant on-device querying for uninterrupted employee upskilling.",
-        impact: "Minimizes server overhead and ensures instant course navigation even on constrained corporate mobile networks.",
-        stack: ["Kotlin", "Jetpack Compose", "Offline Querying", "Mobile UX"],
-        link: "https://github.com/theerthkr/SkillForge"
+        summary: "Offline-resilient Kotlin and Jetpack Compose training client architected around single-payload data ingestion and instant on-device querying.",
+        url: "https://github.com/theerthkr/SkillForge"
       }
     ],
     experience: [
       {
         period: "2025 – Present",
-        role: "Lead Mobile & On-Device AI Engineer (Advisory)",
-        company: "Privacy-First Enterprise Solutions",
-        summary: "Architected offline semantic search pipelines using local neural embeddings and vector indexing, helping teams deploy AI capabilities without cloud data exposure."
+        role: "Lead Mobile & On-Device AI Engineer",
+        company: "Privacy-First Enterprise Systems",
+        summary: "Architected air-gapped semantic search pipelines using local neural embeddings so field teams can run AI without cloud data exposure."
       },
       {
         period: "2025 – 2026",
-        role: "Co-Architect — FinTech & GST SaaS",
-        company: "Shigra Khata Commercial Systems",
-        summary: "Collaborated on automated GST billing workflows, structured ledger models, and rapid deployment tooling tailored to Indian commercial compliance requirements."
+        role: "Co-Architect, FinTech SaaS",
+        company: "Shigra Khata Commercial Platform",
+        summary: "Engineered automated GST billing workflows, ledger schemas, and rapid deployment tooling for mid-market commercial compliance."
       },
       {
         period: "2024 – 2025",
-        role: "Embedded Systems & Robotics Engineer",
-        company: "Autonomous Hardware & Edge Prototyping",
-        summary: "Engineered deterministic C++ firmware, real-time PID control loops, and multi-sensor calibration routines on ESP32 microcontrollers."
+        role: "Embedded Systems Engineer",
+        company: "Autonomous Edge Prototyping",
+        summary: "Developed deterministic C++ firmware, real-time PID control loops, and multi-sensor calibration routines on ESP32 hardware."
       }
-    ],
-    capabilities: [
-      "Kotlin & Jetpack Compose",
-      "On-Device ML & CLIP",
-      "Vector Search & Local AI",
-      "C++ & Embedded Firmware",
-      "PID Control & Robotics",
-      "FinTech & GST Systems",
-      "Offline-First Architecture"
     ]
   },
   {
     id: "chandraveer",
     theme: "crimson",
-    shortName: "Chandraveer Solanki",
-    fullName: "Chandraveer Singh Solanki",
-    alias: "@Blackx16",
-    role: "Co-Founder · Distributed Cloud, AI Governance & Enterprise Analytics",
-    badge: "Cloud & AI Infra",
-    location: "Vadodara, India · Global",
-    education: "BCA · Systems & Cloud Engineering",
+    name: "Chandraveer Singh Solanki",
+    shortName: "Chandraveer Singh Solanki",
+    role: "Distributed Cloud, AI Governance & Enterprise Analytics",
+    bio: "Architects production backend pipelines, privacy-first AI governance gateways, and executive telemetry platforms for security-conscious organizations.",
     avatar: "https://avatars.githubusercontent.com/u/93984651?v=4",
     initials: "CS",
-    website: {
-      label: "github.com/Blackx16",
-      url: "https://github.com/Blackx16"
-    },
-    headline: "Architecting distributed backend pipelines, private AI context layers, and executive intelligence dashboards.",
-    bio: "Infrastructure and applied-AI engineer focused on production-grade distributed systems, enterprise AI governance (MCP), cryptographic verification, and executive analytics. Designs scalable cloud and edge-node architectures that give corporate leadership real-time visibility and security.",
-    metrics: [
-      { value: "60+", label: "Shipped Repositories & Systems" },
-      { value: "MCP · WebGPU", label: "Enterprise AI Governance" },
-      { value: "Cloud → Node", label: "Distributed Architecture" }
-    ],
+    linkLabel: "github.com/Blackx16",
+    linkUrl: "https://github.com/Blackx16",
     projects: [
       {
-        title: "Contxt — Enterprise AI Context Layer & MCP Server",
-        category: "AI Governance · Privacy Infrastructure",
+        title: "Contxt Enterprise AI Context Layer",
+        domain: "AI Governance · MCP Server",
         year: "2026",
-        clientContext: "github.com/Blackx16/contxt",
-        summary: "A portable, privacy-first Model Context Protocol (MCP) server and browser layer that classifies sensitive data locally via fine-tuned Gemma 3 and WebGPU—preventing private enterprise data leakage.",
-        impact: "Enables safe corporate adoption of AI assistants by enforcing end-to-end encryption and on-device data classification.",
-        stack: ["Python", "MCP Server", "Gemma 3 / WebGPU", "SvelteKit", "E2E Encryption"],
-        link: "https://github.com/Blackx16/contxt"
+        summary: "Portable Model Context Protocol server classifying sensitive corporate data on-device via fine-tuned Gemma 3 and WebGPU before external AI routing.",
+        url: "https://github.com/Blackx16/contxt"
       },
       {
-        title: "Enterprise Email-to-Alert Distributed Platform",
-        category: "Distributed Backend · Cloud Architecture",
+        title: "Email-to-Alert Distributed Pipeline",
+        domain: "Cloud Backend · FastAPI & Redis",
         year: "2026",
-        clientContext: "github.com/Blackx16/email-to-telegram-architecture",
-        summary: "A production-grade email aggregation and real-time executive notification platform unifying Gmail API, Microsoft Graph, and IMAP over asynchronous task queues with OAuth2 security.",
-        impact: "Delivers resilient, fault-tolerant operational alerting across multi-provider corporate communication stacks.",
-        stack: ["FastAPI", "Celery & Redis", "PostgreSQL", "Docker", "OAuth2 / MS Graph"],
-        link: "https://github.com/Blackx16/email-to-telegram-architecture"
+        summary: "Fault-tolerant message aggregation and executive notification platform unifying Gmail API, Microsoft Graph, and IMAP over asynchronous Celery queues.",
+        url: "https://github.com/Blackx16/email-to-telegram-architecture"
       },
       {
-        title: "HexLedger — Blockchain Credential Verification",
-        category: "Web3 Compliance · Digital Identity",
+        title: "HexLedger Credential Verification",
+        domain: "Blockchain Compliance · Ethereum",
         year: "2026",
-        clientContext: "github.com/Blackx16/hexledger",
-        summary: "A decentralized skill credentialing and certificate verification system built on Ethereum Sepolia, issuing tamper-proof, QR-verifiable credentials for workforce and vendor compliance.",
-        impact: "Eliminates credential fraud and reduces HR/compliance audit verification time from days to seconds.",
-        stack: ["Ethereum Sepolia", "Smart Contracts", "QR Verification", "JavaScript"],
-        link: "https://github.com/Blackx16/hexledger"
+        summary: "Decentralized certification system on Ethereum Sepolia issuing tamper-proof, QR-verifiable credentials for workforce and vendor audits.",
+        url: "https://github.com/Blackx16/hexledger"
       },
       {
-        title: "Executive Telemetry, SEO Diagnostics & Edge AI Nodes",
-        category: "Enterprise BI · Edge Inference",
+        title: "Edge Tensor AI Inference Node",
+        domain: "Local LLM · LiteRT & ONNX",
         year: "2026",
-        clientContext: "mtools-dashboard · kslegal-seo-report · pixel6a-tensor-ai-node",
-        summary: "Suite of executive-facing tools including multi-brand social telemetry dashboards, dual-lens legal SEO/GEO diagnostic workstations, and local Wi-Fi OpenAI-compatible edge inference nodes.",
-        impact: "Equips corporate leadership with real-time digital intelligence and self-hosted local LLM infrastructure.",
-        stack: ["TypeScript", "LiteRT / ONNX", "Schema.org / GEO", "Executive BI"],
-        link: "https://github.com/Blackx16/mtools-dashboard"
+        summary: "Self-hosted Wi-Fi OpenAI-compatible multimodal inference runtime optimized for low-memory edge hardware deployments.",
+        url: "https://github.com/Blackx16/pixel6a-tensor-ai-node"
+      },
+      {
+        title: "Executive Telemetry & SEO Diagnostics",
+        domain: "Enterprise BI · TypeScript",
+        year: "2026",
+        summary: "Multi-brand executive analytics rollups and dual-lens technical SEO/GEO audit workstations built for legal and commercial leadership teams.",
+        url: "https://github.com/Blackx16/mtools-dashboard"
       }
     ],
     experience: [
       {
         period: "2025 – Present",
-        role: "Distributed Systems & AI Infrastructure Lead (Advisory)",
-        company: "Enterprise AI & Cloud Architecture Practice",
-        summary: "Designed privacy-preserving MCP servers, asynchronous FastAPI/Celery/Redis pipelines, and local edge-AI inference nodes for security-conscious organizations."
+        role: "Distributed Systems & AI Infra Lead",
+        company: "Enterprise Cloud & AI Practice",
+        summary: "Designed privacy-first MCP governance servers, FastAPI/Celery/Redis notification pipelines, and self-hosted local AI inference nodes."
       },
       {
         period: "2025 – 2026",
-        role: "Technical Strategy & Digital Diagnostics Consultant",
-        company: "Legal, Hospitality & Multi-Brand Clients",
-        summary: "Built executive SEO/GEO audit workstations (KS Legal & Associates), multi-brand analytics rollups, and conversion-focused commercial web deployments."
+        role: "Technical Strategy & Analytics Consultant",
+        company: "Legal & Multi-Brand Clients",
+        summary: "Delivered executive SEO/GEO diagnostic workstations, multi-brand telemetry dashboards, and commercial web systems."
       },
       {
         period: "2024 – 2025",
-        role: "Full-Stack & FinTech SaaS Engineer",
-        company: "Shigra Khata & Decentralized Identity Systems",
-        summary: "Co-developed GST billing SaaS interfaces in TypeScript alongside Ethereum-backed tamper-proof credential verification systems."
+        role: "Full-Stack & FinTech Engineer",
+        company: "Shigra Khata & Digital Identity",
+        summary: "Co-built TypeScript GST billing interfaces alongside Ethereum-backed tamper-proof credential verification tooling."
       }
-    ],
-    capabilities: [
-      "FastAPI, Celery & Redis",
-      "PostgreSQL & Docker",
-      "MCP & Local LLM Governance",
-      "TypeScript & SvelteKit",
-      "Blockchain & Digital Identity",
-      "Executive BI & Telemetry",
-      "Technical SEO / GEO Audits"
     ]
   }
 ];
