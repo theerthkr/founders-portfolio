@@ -7,8 +7,8 @@
   --rule-strong: #c8cedb;
 
   /* Default founder pigment (Madhav — Cobalt) */
-  --pigment: #1b4fd8;
-  --pigment-deep: #12379c;
+  --pigment: hsl(249, 42%, 47%);
+  --pigment-deep: hsl(249, 42%, 34%);
   --pigment-ink: #ffffff;
   --pigment-soft: rgba(255, 255, 255, 0.93);
   --pigment-faint: rgba(255, 255, 255, 0.84);
@@ -19,13 +19,13 @@
 }
 
 body[data-theme="cobalt"] {
-  --pigment: #1b4fd8;
-  --pigment-deep: #12379c;
+  --pigment: hsl(249, 42%, 47%);
+  --pigment-deep: hsl(249, 42%, 34%);
 }
 
 body[data-theme="crimson"] {
-  --pigment: #b0174b;
-  --pigment-deep: #7f0f36;
+  --pigment: hsl(12, 62%, 48%);
+  --pigment-deep: hsl(12, 62%, 35%);
 }
 
 body[data-theme="emerald"] {
