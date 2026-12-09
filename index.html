@@ -4,42 +4,60 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Madhav Trivedi · Chandraveer Singh Solanki · Theerth KR</title>
-  <meta name="description" content="Founders portfolio for Madhav Trivedi, Chandraveer Singh Solanki, and Theerth KR." />
+  <meta name="description" content="Founding partners monograph — Madhav Trivedi, Chandraveer Singh Solanki, and Theerth KR." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body data-theme="cobalt">
-  <header class="monolith-band">
-    <div class="wrap">
-      <nav class="founder-nav" role="tablist" aria-label="Founders" id="founder-tabs">
-        <!-- Populated by app.js -->
-      </nav>
+<body data-theme="vermilion">
+  <div class="paper-grain" aria-hidden="true"></div>
 
-      <div class="founder-intro" id="founder-intro" aria-live="polite">
+  <div class="monograph">
+    <!-- Left Fixed Editorial Rail -->
+    <aside class="rail">
+      <div class="rail-top">
+        <div class="masthead">FOUNDERS</div>
+        <p class="masthead-sub">ENTERPRISE · PRODUCT · AI</p>
+
+        <nav class="founder-nav" role="tablist" aria-label="Founders" id="founder-tabs">
+          <!-- Populated by app.js -->
+        </nav>
+      </div>
+
+      <div class="rail-bottom" id="rail-profile">
         <!-- Populated by app.js -->
       </div>
-    </div>
-  </header>
+    </aside>
 
-  <main class="sheet" id="founder-panel" role="tabpanel">
-    <div class="wrap">
-      <section class="sheet-section" aria-labelledby="projects-heading">
-        <h2 class="section-heading" id="projects-heading">Projects</h2>
-        <ol class="entry-list" id="projects-list">
-          <!-- Populated by app.js -->
-        </ol>
+    <!-- Main Architectural Canvas -->
+    <main class="canvas" id="founder-panel" role="tabpanel" aria-live="polite">
+      <!-- Top Hero Spread: Monumental Type + Geometric Spot-Color Plate -->
+      <section class="hero-spread" id="hero-spread">
+        <!-- Populated by app.js -->
       </section>
 
-      <section class="sheet-section" aria-labelledby="experience-heading">
-        <h2 class="section-heading" id="experience-heading">Work Experience</h2>
-        <ol class="entry-list" id="experience-list">
+      <!-- Projects Spread: Ruled 2-Column Editorial Grid -->
+      <section class="projects-spread" aria-labelledby="projects-heading">
+        <div class="spread-bar">
+          <h2 class="spread-label" id="projects-heading">Selected Projects</h2>
+        </div>
+        <div class="projects-grid" id="projects-grid">
           <!-- Populated by app.js -->
-        </ol>
+        </div>
       </section>
-    </div>
-  </main>
+
+      <!-- Work Experience Spread: Ruled 3-Column Horizontal Band -->
+      <section class="experience-spread" aria-labelledby="experience-heading">
+        <div class="spread-bar">
+          <h2 class="spread-label" id="experience-heading">Work Experience</h2>
+        </div>
+        <div class="experience-grid" id="experience-grid">
+          <!-- Populated by app.js -->
+        </div>
+      </section>
+    </main>
+  </div>
 
   <script src="data.js"></script>
   <script src="app.js"></script>
