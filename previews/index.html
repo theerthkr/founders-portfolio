@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Compare 4 Visual Directions</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #111; color: #f5f5f5;
+      height: 100vh; display: flex; flex-direction: column;
+    }
+    .bar {
+      display: flex; align-items: center; gap: 10px; padding: 12px 18px;
+      background: #18181b; border-bottom: 1px solid #2c2c32; flex-wrap: wrap;
+    }
+    .bar strong { font-size: 13px; color: #a1a1aa; margin-right: 8px; text-transform: uppercase; letter-spacing: 0.08em; }
+    .btn {
+      background: #27272a; color: #e4e4e7; border: 1px solid #3f3f46;
+      padding: 8px 14px; border-radius: 7px; font-size: 13.5px; font-weight: 600;
+      cursor: pointer; text-decoration: none;
+    }
+    .btn.active { background: #ffffff; color: #111111; border-color: #ffffff; }
+    iframe { flex: 1; width: 100%; border: 0; background: #fff; }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <strong>Pick a look:</strong>
+    <button class="btn active" data-src="editorial.html">1 · Editorial Studio</button>
+    <button class="btn" data-src="monograph.html">2 · Dark Monograph</button>
+    <button class="btn" data-src="split.html">3 · Asymmetric Split</button>
+    <button class="btn" data-src="tactile.html">4 · Tactile Studio</button>
+  </div>
+  <iframe id="frame" src="editorial.html" title="Visual direction preview"></iframe>
+  <script>
+    const frame = document.getElementById("frame");
+    const btns = document.querySelectorAll(".btn");
+    btns.forEach(b => b.addEventListener("click", () => {
+      btns.forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      frame.src = b.dataset.src;
+    }));
+  </script>
+</body>
+</html>

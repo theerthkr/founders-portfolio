@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Option 1 — Editorial Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;1,6..96,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --ink: #161513;
+      --muted: #5b574f;
+      --rule: #ddd7cb;
+      --accent: #c4361d; /* Rich saturated vermilion — not pastel, not neon */
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Manrope", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page { max-width: 1120px; margin: 0 auto; padding: 36px 32px 80px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--rule); padding-bottom: 20px; margin-bottom: 56px;
+      gap: 20px; flex-wrap: wrap;
+    }
+    .tabs { display: flex; gap: 32px; flex-wrap: wrap; }
+    .tab {
+      background: none; border: 0; font: inherit; font-size: 15px; font-weight: 600;
+      color: var(--muted); cursor: pointer; padding: 6px 0; position: relative;
+    }
+    .tab.active { color: var(--ink); }
+    .tab.active::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -21px;
+      height: 2px; background: var(--accent);
+    }
+    .hero {
+      display: grid; grid-template-columns: 1.25fr 320px; gap: 56px; align-items: end;
+      padding-bottom: 64px; border-bottom: 1px solid var(--rule);
+    }
+    .role {
+      font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 18px;
+    }
+    h1 {
+      font-family: "Bodoni Moda", Georgia, serif;
+      font-size: clamp(48px, 6.2vw, 82px); font-weight: 500; line-height: 0.96;
+      letter-spacing: -0.025em; margin-bottom: 24px;
+    }
+    .bio {
+      font-size: 18px; line-height: 1.6; color: var(--muted); max-width: 48ch; margin-bottom: 24px;
+    }
+    .ext {
+      font-size: 14px; font-weight: 700; color: var(--ink);
+      text-decoration: underline; text-decoration-color: var(--accent);
+      text-underline-offset: 6px; text-decoration-thickness: 2px;
+    }
+    .portrait-wrap { position: relative; }
+    .portrait-wrap::before {
+      content: ""; position: absolute; inset: 12px -12px -12px 12px;
+      border: 1.5px solid var(--accent); pointer-events: none;
+    }
+    .portrait {
+      width: 100%; aspect-ratio: 4 / 4.8; object-fit: cover; object-position: center top;
+      display: block; position: relative; z-index: 1; background: #262420;
+    }
+    .section {
+      display: grid; grid-template-columns: 220px 1fr; gap: 32px 48px;
+      padding: 56px 0; border-bottom: 1px solid var(--rule);
+    }
+    .section:last-child { border-bottom: 0; }
+    .sec-title {
+      font-family: "Bodoni Moda", Georgia, serif; font-size: 28px; font-weight: 500;
+      font-style: italic; color: var(--ink);
+    }
+    .item { padding: 24px 0; border-top: 1px solid var(--rule); }
+    .item:first-child { padding-top: 0; border-top: 0; }
+    .item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 8px; flex-wrap: wrap; }
+    .item h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
+    .tag { font-size: 13.5px; font-weight: 600; color: var(--accent); }
+    .item p { font-size: 16px; line-height: 1.62; color: var(--muted); max-width: 60ch; }
+    @media (max-width: 820px) {
+      .hero, .section { grid-template-columns: 1fr; gap: 28px; }
+      .portrait-wrap { max-width: 240px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <nav class="tabs">
+        <button class="tab active">Madhav Trivedi</button>
+        <button class="tab">Chandraveer Singh Solanki</button>
+        <button class="tab">Theerth KR</button>
+      </nav>
+    </header>
+    <section class="hero">
+      <div>
+        <p class="role">Enterprise Automation · Product Systems · Applied AI</p>
+        <h1>Madhav<br />Trivedi</h1>
+        <p class="bio">Works across applied AI automation, local-first software, and human-centered product systems—combining advisory experience at Grant Thornton with digital product and brand delivery.</p>
+        <a class="ext" href="https://mahimator.netlify.app" target="_blank">mahimator.netlify.app</a>
+      </div>
+      <div class="portrait-wrap">
+        <img class="portrait" src="https://mahimator.netlify.app/assets/portraits/mahi-formal.webp" alt="Madhav Trivedi" />
+      </div>
+    </section>
+    <section class="section">
+      <h2 class="sec-title">Projects</h2>
+      <div>
+        <article class="item">
+          <div class="item-head"><h3>Intelligent Document Processing</h3><span class="tag">Enterprise Automation · Applied AI</span></div>
+          <p>Automates extraction, classification, and validation of invoices, purchase orders, and financial documents—reducing manual admin work and feeding structured data into business workflows.</p>
+        </article>
+        <article class="item">
+          <div class="item-head"><h3>HelloScan</h3><span class="tag">Computer Vision · Data Automation</span></div>
+          <p>Mobile capture solution converting physical business cards into structured, validated digital records for corporate networking, event lead acquisition, and CRM pipelines.</p>
+        </article>
+        <article class="item">
+          <div class="item-head"><h3>GOLDD1080</h3><span class="tag">Digital Systems · Local-First macOS</span></div>
+          <p>Native SwiftUI macOS application uniting task planning, focus workflows, and contextual on-device AI assistance inside a calm, low-overwhelm interface.</p>
+        </article>
+      </div>
+    </section>
+    <section class="section">
+      <h2 class="sec-title">Experience</h2>
+      <div>
+        <article class="item">
+          <div class="item-head"><h3>Grant Thornton — Technology &amp; Advisory</h3><span class="tag">Current</span></div>
+          <p>Supporting enterprise client engagements across workflow digitization, structured reporting, and technology-enabled business operations.</p>
+        </article>
+        <article class="item">
+          <div class="item-head"><h3>TAPECT — Digital Identity &amp; CRM Solutions</h3><span class="tag">Dubai, UAE</span></div>
+          <p>Worked on NFC/QR corporate identity rollouts, automated event lead capture, and CRM integration workflows for commercial sales teams.</p>
+        </article>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
