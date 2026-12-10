@@ -4,8 +4,8 @@ window.FOUNDERS = [
     theme: "cobalt",
     name: "Madhav Trivedi",
     shortName: "Madhav Trivedi",
-    role: "Enterprise Automation, Product Systems & Applied AI",
-    bio: "Works across applied AI automation, local-first software, and human-centered product systems—combining advisory experience at Grant Thornton with digital product and brand delivery.",
+    role: "Enterprise Automation, Applied AI & Visual Storytelling",
+    bio: "Works across applied AI automation, local-first software, and narrative filmmaking—combining business operations experience at Grant Thornton with product design, direction, and animation.",
     avatar: "https://mahimator.netlify.app/assets/portraits/mahi-formal.webp",
     initials: "MT",
     linkLabel: "mahimator.netlify.app",
@@ -24,12 +24,6 @@ window.FOUNDERS = [
         url: "https://mahimator.netlify.app"
       },
       {
-        title: "Essential Me",
-        domain: "On-Device AI · Visual Indexing",
-        summary: "Local desktop application using computer vision and text-in-image querying to automatically categorize and search large libraries of screenshots, decks, and visual records.",
-        url: "https://mahimator.netlify.app"
-      },
-      {
         title: "GOLDD1080",
         domain: "Digital Systems · Local-First macOS",
         summary: "Native SwiftUI macOS application uniting task planning, focus workflows, and contextual on-device AI assistance inside a calm, low-overwhelm interface with full local data ownership.",
@@ -40,26 +34,32 @@ window.FOUNDERS = [
         domain: "Robotics · Embedded Tech · SSIP Innovation",
         summary: "Interdisciplinary SSIP innovation project at GSFC University building an interactive emotional-support robotic companion—integrating embedded hardware, software intelligence, and human-centered design.",
         url: "https://mahimator.netlify.app"
+      },
+      {
+        title: "Short Films & Visual Storytelling",
+        domain: "Direction · IFP & Independent Film",
+        summary: "Directed three narrative short films—including two India Film Project (IFP) entries—in collaboration with Chandraveer Singh Solanki on scriptwriting, shoots, and sound design. Honored with ZICA Vadodara's Art of the Period Award in both Storytelling and Animation.",
+        url: "https://mahimator.netlify.app"
       }
     ],
     experience: [
       {
         company: "Grant Thornton",
-        role: "Technology & Advisory",
+        role: "Business Development",
         meta: "Current",
-        summary: "Supporting enterprise client engagements across workflow digitization, structured reporting, and technology-enabled business operations."
+        summary: "Currently a trainee in the Business Development department, supporting internal innovation initiatives, client outreach workflows, and structured business operations."
       },
       {
-        company: "TAPECT",
-        role: "Digital Identity & CRM Solutions",
-        meta: "Dubai, UAE",
-        summary: "Worked on NFC/QR corporate identity rollouts, automated event lead capture, and CRM integration workflows for commercial sales teams."
-      },
-      {
-        company: "Spec Studio",
+        company: "Spes Studio",
         role: "Brand Systems & Digital Design",
         meta: "Vadodara, India",
-        summary: "Delivered cohesive brand systems, visual communication, and customer-facing digital experiences for commercial clients."
+        summary: "Delivered cohesive brand systems, visual communication, and client digital campaigns—including creative and digital work for international clients such as TAPECT (Dubai)."
+      },
+      {
+        company: "ZICA, Vadodara",
+        role: "Art of the Period Award — Storytelling & Animation",
+        meta: "Recognition",
+        summary: "Awarded in two categories—Storytelling and Animation—recognizing narrative craft, visual direction, and execution."
       }
     ]
   },
@@ -69,7 +69,7 @@ window.FOUNDERS = [
     name: "Chandraveer Singh Solanki",
     shortName: "Chandraveer Singh Solanki",
     role: "Distributed Systems, Enterprise Automation & AI Infrastructure",
-    bio: "Architects scalable backend notification pipelines, privacy-first AI governance layers, and commercial billing and analytics systems built for real-world corporate operations.",
+    bio: "Architects scalable backend notification pipelines, privacy-first AI governance layers, and commercial billing systems—alongside collaborative work in film sound design and scriptwriting.",
     avatar: "https://avatars.githubusercontent.com/u/93984651?v=4",
     initials: "CS",
     linkLabel: "github.com/Blackx16",
@@ -104,6 +104,12 @@ window.FOUNDERS = [
         domain: "Compliance · Tamper-Proof Verification",
         summary: "Decentralized credentialing and certificate verification system on Ethereum issuing QR-verifiable records for fast HR, vendor, and compliance audits.",
         url: "https://github.com/Blackx16/hexledger"
+      },
+      {
+        title: "IFP & Independent Short Films",
+        domain: "Sound Design · Scriptwriting · Production",
+        summary: "Collaborated with Madhav Trivedi across three narrative short films (including two India Film Project entries), contributing scriptwriting, on-set production, and sound design.",
+        url: "https://github.com/Blackx16"
       }
     ],
     experience: [
