@@ -298,6 +298,18 @@
       transform: scale(1);
     }
 
+    /* Also show the background image smoothly on hover/focus for tiles with ambientImage */
+    .tile[data-has-ambient="true"]:hover .tile-ambient,
+    .tile[data-has-ambient="true"]:focus-visible .tile-ambient {
+      opacity: 1;
+      transition-duration: 500ms;
+    }
+
+    .tile[data-has-ambient="true"]:hover .tile-ambient-img,
+    .tile[data-has-ambient="true"]:focus-visible .tile-ambient-img {
+      transform: scale(1);
+    }
+
     /* In-container hover video background layer */
     .tile-video {
       position: absolute;
@@ -333,16 +345,22 @@
 
     /* Keep text crisp white whenever a tile's ambient image or hover video is visible */
     .tile.is-ambient-active .tile-title,
+    .tile[data-has-ambient="true"]:hover .tile-title,
+    .tile[data-has-ambient="true"]:focus-visible .tile-title,
     .tile.is-video-playing .tile-title {
       color: #f7f4ee;
     }
 
     .tile.is-ambient-active .tile-domain,
+    .tile[data-has-ambient="true"]:hover .tile-domain,
+    .tile[data-has-ambient="true"]:focus-visible .tile-domain,
     .tile.is-video-playing .tile-domain {
       color: rgba(247, 244, 238, 0.84);
     }
 
     .tile.is-ambient-active .tile-summary,
+    .tile[data-has-ambient="true"]:hover .tile-summary,
+    .tile[data-has-ambient="true"]:focus-visible .tile-summary,
     .tile.is-video-playing .tile-summary {
       color: rgba(247, 244, 238, 0.92);
     }
@@ -737,7 +755,7 @@
     </main>
   </div>
 
-  <script src="../data.js?v=20261211d"></script>
+  <script src="../data.js?v=20261211e"></script>
   <script>
     (function () {
       const founders = window.FOUNDERS || [];
