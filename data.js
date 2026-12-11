@@ -43,7 +43,6 @@ window.FOUNDERS = [
         span: 6,
         tone: "light",
         summary: "Native SwiftUI macOS application uniting task planning, focus workflows, and contextual on-device AI assistance inside a calm, low-overwhelm interface.",
-        ambientImage: "assets/media/goldd1080-focus.webp",
         url: "https://mahimator.netlify.app"
       },
       {
@@ -52,6 +51,7 @@ window.FOUNDERS = [
         span: 6,
         tone: "light",
         summary: "Interdisciplinary SSIP innovation project at GSFC University building an interactive emotional-support robotic companion integrating hardware and software intelligence.",
+        ambientImage: "assets/media/esrt-alou.jpg",
         url: "https://mahimator.netlify.app"
       }
     ],
@@ -224,6 +224,7 @@ window.FOUNDERS = [
         span: 12,
         tone: "dark",
         summary: "Interdisciplinary SSIP-backed innovation project at GSFC University combining embedded hardware, software intelligence, and human-centered design into an interactive robotic companion.",
+        ambientImage: "assets/media/esrt-alou.jpg",
         url: "https://github.com/theerthkr"
       }
     ],
