@@ -11,10 +11,11 @@ Founder display order: **Madhav Trivedi → Chandraveer Singh Solanki → Theert
 - **Work Experience:**
   - **Grant Thornton** *(Current)* — Business Development department (trainee, Innovations sub-dept — keep "trainee" subtle in body text only, never in headline; note there is no tech dept).
   - **Spes Studio** *(Vadodara, India — spelled "Spes", not "Spec")* — Brand Systems & Digital Design. Worked with **TAPECT (Dubai)** as a client while at Spes Studio (did not work directly for TAPECT).
-- **Awards & Highlights:**
+  - **Freelance** *(Remote)* — Filmmaker & Audio Designer. Independent filmmaking, sound design, and audio for short films and music videos; collaborated on screenplays and cinematics, coordinated client workflows, and delivered visual and audio work to deadline.
+  - **Discord Game Jams** *(2021–2024 · Remote)* — Game Designer. Game design, gameplay systems, asset integration, and collaborative game-jam development; designed textures, NPC AI behaviours, and gameplay systems, coordinated bug-fixing sprints, and showcased gameplay to online audiences.
+  - **QA Tricks** *(06/2024–07/2024 · Ahmedabad, India)* — Software Testing Intern. Manual testing, structured test cases, defect tracking, and software QA workflows; prepared reports and gained practical experience with SDLC, bug lifecycle management, and common testing tools.
+- **Awards & Honors:** *(Do not repeat projects like IFP Short Films or ESRT–ALOU here)*
   - **Art of the Period Award** — Won in two categories: **Storytelling** and **Animation** at **ZICA, Vadodara**.
-  - **Short Films:** Directed 3 short films (2 for **India Film Project / IFP** + 1 independent short film) in collaboration with Chandraveer Singh Solanki (sound design, scriptwriting, shoots).
-  - **ESRT–ALOU:** SSIP innovation project at GSFC University (SSIP only, not GUIITAR Council).
 - **Projects:**
   - Intelligent Document Processing
   - HelloScan

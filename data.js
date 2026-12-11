@@ -55,32 +55,47 @@ window.FOUNDERS = [
     experience: [
       {
         company: "Grant Thornton",
+        logo: "assets/logos/grant-thornton.jpg",
         role: "Business Development",
         meta: "Current",
         summary: "Currently a trainee in the Business Development department, supporting internal innovation initiatives, client outreach workflows, and structured business operations."
       },
       {
         company: "Spes Studio",
+        monogram: "SS",
         role: "Brand Systems & Digital Design",
         meta: "Vadodara, India",
         summary: "Delivered cohesive brand systems, visual communication, and client digital campaigns—including creative and digital work for international clients such as TAPECT (Dubai)."
+      },
+      {
+        company: "Freelance",
+        monogram: "FA",
+        role: "Filmmaker & Audio Designer",
+        meta: "Remote",
+        summary: "Designed and managed audio for short films and music videos, collaborated on screenplays and cinematics, coordinated client workflows, and delivered visual and audio work to deadline."
+      },
+      {
+        company: "Discord Game Jams",
+        logo: "assets/logos/discord.svg",
+        role: "Game Designer",
+        meta: "2021–2024 · Remote",
+        summary: "Designed textures, NPC AI behaviours, and gameplay systems; coordinated bug-fixing sprints and showcased gameplay to online audiences."
+      },
+      {
+        company: "QA Tricks",
+        logo: "assets/logos/qatricks.png",
+        role: "Software Testing Intern",
+        meta: "06/2024–07/2024 · Ahmedabad, India",
+        summary: "Applied manual testing techniques, created structured test cases, tracked defects, prepared reports, and gained practical experience with SDLC, bug lifecycle management, and common testing tools."
       }
     ],
-    highlights: [
+    awards: [
       {
-        title: "Art of the Period Award — Storytelling & Animation",
-        org: "ZICA, Vadodara",
-        summary: "Awarded across two categories—Storytelling and Animation—recognizing narrative craft, visual direction, and execution."
-      },
-      {
-        title: "India Film Project (IFP) & Independent Short Films",
-        org: "3 Narrative Short Films",
-        summary: "Directed two IFP filmmaking entries and one independent short film in collaboration with Chandraveer Singh Solanki."
-      },
-      {
-        title: "SSIP Innovation Grant & Prototype (ESRT–ALOU)",
-        org: "GSFC University",
-        summary: "Co-built an interdisciplinary emotional-support robotic prototype under the Student Startup and Innovation Policy (SSIP)."
+        label: "Dual-Category Award",
+        title: "Art of the Period",
+        distinction: "Storytelling & Animation",
+        issuer: "ZICA, Vadodara",
+        note: "Honored across two separate categories for narrative craft, visual direction, and animation execution."
       }
     ]
   },
@@ -148,38 +163,33 @@ window.FOUNDERS = [
     experience: [
       {
         company: "Vexma Technologies",
+        logo: "assets/logos/vexma.png",
         role: "Software & Backend Solutions Developer",
         meta: "Vadodara, India",
         summary: "Built commercial web, mobile-connected backend, and CRM/billing software tailored to enterprise client operations."
       },
       {
         company: "GUIITAR Council",
+        monogram: "GC",
         role: "Technical Associate",
         meta: "1 Year · Vadodara",
         summary: "Automated internal institutional workflows, reporting pipelines, and technical operations over a one-year tenure."
       },
       {
         company: "IBM SkillsBuild · CSRBOX",
+        logo: "assets/logos/ibm.svg",
         role: "Data Analytics Intern",
         meta: "Data Analytics",
         summary: "Delivered Python-based data analysis and structured reporting workflows focused on commercial decision support."
       }
     ],
-    highlights: [
+    awards: [
       {
-        title: "Institutional Automation Tenure",
-        org: "GUIITAR Council · 1 Year",
-        summary: "Designed and deployed internal automation workflows eliminating repetitive operational overhead across council programs."
-      },
-      {
-        title: "IFP Short Films — Sound & Scriptwriting",
-        org: "3 Narrative Short Films",
-        summary: "Handled sound design, scriptwriting, and on-set shoots alongside Madhav Trivedi across two IFP entries and an independent short."
-      },
-      {
-        title: "SSIP Prototype Contributor (ESRT–ALOU)",
-        org: "GSFC University",
-        summary: "Collaborated on the SSIP-backed ESRT–ALOU prototype and open-source AI/privacy tooling (Contxt, EssentialMoments)."
+        label: "Innovation Grant",
+        title: "SSIP Prototype Backing",
+        distinction: "ESRT–ALOU",
+        issuer: "GSFC University",
+        note: "Selected under the Student Startup and Innovation Policy (SSIP) for co-building an interactive robotic companion."
       }
     ]
   },
@@ -223,28 +233,19 @@ window.FOUNDERS = [
     experience: [
       {
         company: "Vexma Technologies",
+        logo: "assets/logos/vexma.png",
         role: "Software & Mobile Solutions Developer",
         meta: "Vadodara, India",
         summary: "Delivered commercial technology solutions across mobile applications, client CRM workflows, and billing software."
       },
       {
         company: "Shigra Khata",
+        monogram: "SK",
         role: "Co-Developer, Billing & CRM Systems",
         meta: "Commercial SaaS",
         summary: "Co-architected GST invoicing workflows, structured customer ledgers, and compliance-ready billing tools for growing businesses."
       }
     ],
-    highlights: [
-      {
-        title: "SSIP Innovation Prototype (ESRT–ALOU)",
-        org: "GSFC University",
-        summary: "Co-developed the ESRT–ALOU interactive robotic companion under the Student Startup and Innovation Policy (SSIP)."
-      },
-      {
-        title: "Zero-Cloud On-Device AI Release",
-        org: "EssentialMoments · Open Source",
-        summary: "Shipped a 100% local CLIP semantic search engine for Android with zero external API calls or cloud data exposure."
-      }
-    ]
+    awards: []
   }
 ];
