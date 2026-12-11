@@ -71,18 +71,18 @@ window.FOUNDERS = [
         summary: "Delivered cohesive brand systems, visual communication, and client digital campaigns—including creative and digital work for international clients such as TAPECT (Dubai)."
       },
       {
-        company: "Freelance",
-        monogram: "FA",
-        role: "Filmmaker & Audio Designer",
-        meta: "Remote",
-        summary: "Designed and managed audio for short films and music videos, collaborated on screenplays and cinematics, coordinated client workflows, and delivered visual and audio work to deadline."
-      },
-      {
         company: "QA Tricks",
         logo: "assets/logos/qatricks.png",
         role: "Software Testing Intern",
         meta: "06/2024–07/2024 · Ahmedabad, India",
         summary: "Applied manual testing techniques, created structured test cases, tracked defects, prepared reports, and gained practical experience with SDLC, bug lifecycle management, and common testing tools."
+      },
+      {
+        company: "Freelance",
+        monogram: "FA",
+        role: "Filmmaker & Audio Designer",
+        meta: "Remote",
+        summary: "Designed and managed audio for short films and music videos, collaborated on screenplays and cinematics, coordinated client workflows, and delivered visual and audio work to deadline."
       }
     ],
     awards: [

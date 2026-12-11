@@ -11,8 +11,8 @@ Founder display order: **Madhav Trivedi → Chandraveer Singh Solanki → Theert
 - **Work Experience:**
   - **Grant Thornton** *(Current)* — Business Development department (trainee, Innovations sub-dept — keep "trainee" subtle in body text only, never in headline; note there is no tech dept).
   - **Spes Studio** *(Vadodara, India — spelled "Spes", not "Spec")* — Brand Systems & Digital Design. Worked with **TAPECT (Dubai)** as a client while at Spes Studio (did not work directly for TAPECT).
-  - **Freelance** *(Remote)* — Filmmaker & Audio Designer. Independent filmmaking, sound design, and audio for short films and music videos; collaborated on screenplays and cinematics, coordinated client workflows, and delivered visual and audio work to deadline.
   - **QA Tricks** *(06/2024–07/2024 · Ahmedabad, India)* — Software Testing Intern. Manual testing, structured test cases, defect tracking, and software QA workflows; prepared reports and gained practical experience with SDLC, bug lifecycle management, and common testing tools.
+  - **Freelance** *(Remote)* — Filmmaker & Audio Designer. Independent filmmaking, sound design, and audio for short films and music videos; collaborated on screenplays and cinematics, coordinated client workflows, and delivered visual and audio work to deadline.
 - **Awards & Honors:** *(Do not repeat projects like IFP Short Films or ESRT–ALOU here)*
   - **Art of the Period Award** — Won in two categories: **Storytelling** and **Animation** at **ZICA, Vadodara**.
 - **Projects:**

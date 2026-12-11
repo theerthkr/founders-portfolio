@@ -17,14 +17,14 @@
       --rule: rgba(24, 24, 23, 0.16);
 
       /* Founder poppy spot colors (high saturation, controlled luminance) */
-      --accent: #d63b1a;
+      --accent: #df1f26;
       --accent-ink: #ffffff;
 
       --ease: cubic-bezier(0.16, 1, 0.3, 1);
       --dur: 280ms;
     }
 
-    body[data-theme="cobalt"] { --accent: #d63b1a; }   /* Madhav — Vermilion */
+    body[data-theme="cobalt"] { --accent: #df1f26; }   /* Madhav — Poppy Crimson-Red */
     body[data-theme="crimson"] { --accent: #1b44c8; }  /* Chandraveer — Ultramarine */
     body[data-theme="emerald"] { --accent: #067a52; }  /* Theerth — Viridian */
 
@@ -446,9 +446,49 @@
       font-family: "Instrument Serif", Georgia, serif;
       font-weight: 400;
       font-size: clamp(28px, 2.7vw, 38px);
-      line-height: 1.05;
+      line-height: 1.08;
       letter-spacing: -0.01em;
       transition: color 1200ms cubic-bezier(0.37, 0, 0.63, 1);
+    }
+
+    /* designisfunny.co-style upright-to-italic kinetic text roll on hover */
+    .title-roll {
+      display: inline-grid;
+      overflow: hidden;
+      vertical-align: top;
+      padding-bottom: 0.06em;
+    }
+
+    .title-face {
+      grid-area: 1 / 1;
+      display: block;
+      transition:
+        transform 420ms var(--ease),
+        opacity 320ms var(--ease);
+      will-change: transform;
+    }
+
+    .title-face--rest {
+      transform: translateY(0%);
+      opacity: 1;
+    }
+
+    .title-face--hover {
+      font-style: italic;
+      transform: translateY(108%);
+      opacity: 0;
+    }
+
+    .tile:hover .title-face--rest,
+    .tile:focus-visible .title-face--rest {
+      transform: translateY(-108%);
+      opacity: 0;
+    }
+
+    .tile:hover .title-face--hover,
+    .tile:focus-visible .title-face--hover {
+      transform: translateY(0%);
+      opacity: 1;
     }
 
     .tile[data-tone="accent"] .tile-title {
@@ -743,19 +783,19 @@
         <div class="bento-grid" id="projects-grid"></div>
       </section>
 
-      <section class="block" aria-labelledby="exp-label">
-        <h2 class="block-label" id="exp-label">Where They Worked</h2>
-        <ol class="exp-list" id="exp-list"></ol>
-      </section>
-
       <section class="block awards-block" id="awards-block" aria-labelledby="awards-label" hidden>
         <h2 class="block-label" id="awards-label">Recognition &amp; Honors</h2>
         <div class="awards-list" id="awards-list"></div>
       </section>
+
+      <section class="block" aria-labelledby="exp-label">
+        <h2 class="block-label" id="exp-label">Where They Worked</h2>
+        <ol class="exp-list" id="exp-list"></ol>
+      </section>
     </main>
   </div>
 
-  <script src="../data.js?v=20261211e"></script>
+  <script src="../data.js?v=20261212a"></script>
   <script>
     (function () {
       const founders = window.FOUNDERS || [];
@@ -986,7 +1026,12 @@
                 ${videoMarkup}
                 <div class="tile-top">
                   <span class="tile-domain">${esc(p.domain)}</span>
-                  <h3 class="tile-title">${esc(p.title)}</h3>
+                  <h3 class="tile-title">
+                    <span class="title-roll">
+                      <span class="title-face title-face--rest">${esc(p.title)}</span>
+                      <span class="title-face title-face--hover" aria-hidden="true">${esc(p.title)}</span>
+                    </span>
+                  </h3>
                 </div>
                 <p class="tile-summary">${esc(p.summary)}</p>
               </a>
