@@ -28,27 +28,30 @@ window.FOUNDERS = [
         url: "https://mahimator.netlify.app"
       },
       {
+        title: "Short Films & Visual Storytelling",
+        domain: "Direction · IFP & Independent Film",
+        span: 12,
+        tone: "dark",
+        summary: "Directed three narrative short films—including two India Film Project (IFP) entries—leading screenwriting, direction, shoots, and visual storytelling.",
+        hoverVideo: "assets/media/madhav-shortfilms-reel.mp4",
+        ambientImage: "assets/media/films1.webp",
+        url: "https://mahimator.netlify.app"
+      },
+      {
         title: "GOLDD1080",
         domain: "Digital Systems · Local-First macOS",
-        span: 4,
+        span: 6,
         tone: "light",
         summary: "Native SwiftUI macOS application uniting task planning, focus workflows, and contextual on-device AI assistance inside a calm, low-overwhelm interface.",
+        ambientImage: "assets/media/goldd1080-focus.webp",
         url: "https://mahimator.netlify.app"
       },
       {
         title: "ESRT–ALOU",
         domain: "Robotics · Embedded Tech · SSIP",
-        span: 4,
+        span: 6,
         tone: "light",
         summary: "Interdisciplinary SSIP innovation project at GSFC University building an interactive emotional-support robotic companion integrating hardware and software intelligence.",
-        url: "https://mahimator.netlify.app"
-      },
-      {
-        title: "Short Films & Visual Storytelling",
-        domain: "Direction · IFP & Independent Film",
-        span: 4,
-        tone: "dark",
-        summary: "Directed three narrative short films—including two India Film Project (IFP) entries—alongside Chandraveer Singh Solanki on scriptwriting, shoots, and sound design.",
         url: "https://mahimator.netlify.app"
       }
     ],
@@ -73,13 +76,6 @@ window.FOUNDERS = [
         role: "Filmmaker & Audio Designer",
         meta: "Remote",
         summary: "Designed and managed audio for short films and music videos, collaborated on screenplays and cinematics, coordinated client workflows, and delivered visual and audio work to deadline."
-      },
-      {
-        company: "Discord Game Jams",
-        logo: "assets/logos/discord.svg",
-        role: "Game Designer",
-        meta: "2021–2024 · Remote",
-        summary: "Designed textures, NPC AI behaviours, and gameplay systems; coordinated bug-fixing sprints and showcased gameplay to online audiences."
       },
       {
         company: "QA Tricks",
@@ -157,6 +153,7 @@ window.FOUNDERS = [
         span: 12,
         tone: "dark",
         summary: "Collaborated with Madhav Trivedi across three narrative short films (including two India Film Project entries), contributing scriptwriting, on-set production, and sound design.",
+        ambientImage: "assets/media/films2.webp",
         url: "https://github.com/Blackx16"
       }
     ],

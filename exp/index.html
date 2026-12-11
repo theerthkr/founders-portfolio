@@ -218,31 +218,41 @@
     }
 
     .bento-grid {
+      position: relative;
+      isolation: isolate;
       display: grid;
       grid-template-columns: repeat(12, minmax(0, 1fr));
       gap: 14px;
     }
 
+    /* IMPORTANT: .tile must NOT create a stacking context (no z-index, transform, opacity, or isolation)
+       so that .tile-bg (z:1) < .hover-reel (z:10) < .tile-top/.tile-summary (z:20) works across overlapping tiles. */
     .tile {
+      position: relative;
       grid-column: span var(--span, 6);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 20px;
       padding: 28px 30px;
-      background: var(--tile);
-      border: 1px solid var(--rule);
       color: var(--ink);
       text-decoration: none;
       min-height: 220px;
+    }
+
+    .tile-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: var(--tile);
+      border: 1px solid var(--rule);
+      pointer-events: none;
       transition:
-        transform 240ms var(--ease),
         border-color 240ms var(--ease),
         background-color var(--dur) var(--ease);
     }
 
-    .tile:hover {
-      transform: translateY(-2px);
+    .tile:hover .tile-bg {
       border-color: var(--accent);
     }
 
@@ -251,12 +261,101 @@
       outline-offset: 3px;
     }
 
+    /* Ambient idle background image layer (z: 2 — above .tile-bg, below .hover-reel and text) */
+    .tile-ambient {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      overflow: hidden;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 760ms var(--ease);
+    }
+
+    .tile-ambient-img {
+      position: absolute;
+      inset: -4%;
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.04);
+      transition: transform 3200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .tile-ambient::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(17, 17, 16, 0.56) 0%,
+        rgba(17, 17, 16, 0.72) 100%
+      );
+    }
+
+    .tile.is-ambient-active .tile-ambient {
+      opacity: 1;
+    }
+
+    .tile.is-ambient-active .tile-ambient-img {
+      transform: scale(1);
+    }
+
+    /* Keep text crisp white whenever a tile's ambient image is visible */
+    .tile.is-ambient-active .tile-title {
+      color: #f7f4ee;
+    }
+
+    .tile.is-ambient-active .tile-domain {
+      color: rgba(247, 244, 238, 0.82);
+    }
+
+    .tile.is-ambient-active .tile-summary {
+      color: rgba(247, 244, 238, 0.9);
+    }
+
+    /* Text layers sit at z-index: 20 — ABOVE the z-index: 10 floating hover reel */
+    .tile-top,
+    .tile-summary {
+      position: relative;
+      z-index: 20;
+    }
+
+    .tile-top {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tile-domain-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .tile-reel-cue {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(243, 239, 231, 0.62);
+      white-space: nowrap;
+      transition: color 220ms var(--ease);
+    }
+
+    .tile:hover .tile-reel-cue {
+      color: #ffffff;
+    }
+
     /* Flagship poppy saturated pigment tile */
     .tile[data-tone="accent"] {
-      background: var(--accent);
-      border-color: transparent;
       color: var(--accent-ink);
       min-height: 260px;
+    }
+
+    .tile[data-tone="accent"] .tile-bg {
+      background: var(--accent);
+      border-color: transparent;
     }
 
     .tile[data-tone="accent"] .tile-domain {
@@ -267,27 +366,39 @@
       color: rgba(255, 255, 255, 0.92);
     }
 
-    .tile[data-tone="accent"]:hover {
+    .tile[data-tone="accent"]:hover .tile-bg {
       border-color: var(--ink);
     }
 
     /* Editorial dark contrast tile */
     .tile[data-tone="dark"] {
-      background: var(--tile-dark);
-      border-color: var(--tile-dark);
       color: #f3efe7;
     }
 
+    .tile[data-tone="dark"] .tile-bg {
+      background: var(--tile-dark);
+      border-color: var(--tile-dark);
+    }
+
     .tile[data-tone="dark"] .tile-domain {
-      color: rgba(243, 239, 231, 0.68);
+      color: rgba(243, 239, 231, 0.72);
     }
 
     .tile[data-tone="dark"] .tile-summary {
-      color: rgba(243, 239, 231, 0.84);
+      color: rgba(243, 239, 231, 0.86);
     }
 
     .tile[data-span="12"] {
-      min-height: 170px;
+      min-height: 185px;
+    }
+
+    .tile[data-has-reel="true"] {
+      min-height: 250px;
+      padding: 34px 36px;
+    }
+
+    .tile[data-has-reel="true"] .tile-title {
+      font-size: clamp(36px, 3.6vw, 50px);
     }
 
     .tile-domain {
@@ -297,8 +408,7 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 10px;
-      transition: color var(--dur) var(--ease);
+      transition: color 420ms var(--ease);
     }
 
     .tile-title {
@@ -308,6 +418,7 @@
       font-size: clamp(28px, 2.7vw, 38px);
       line-height: 1.05;
       letter-spacing: -0.01em;
+      transition: color 420ms var(--ease);
     }
 
     .tile[data-tone="accent"] .tile-title {
@@ -320,6 +431,54 @@
       line-height: 1.6;
       color: var(--ink-muted);
       max-width: 58ch;
+      transition: color 420ms var(--ease);
+    }
+
+    /* Floating Hover Video Rectangle — sandwiched at z-index: 10
+       between .tile-bg (z:1) / .tile-ambient (z:2) and .tile text layers (z:20) */
+    .hover-reel {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 10;
+      width: 348px;
+      aspect-ratio: 16 / 9;
+      pointer-events: none;
+      overflow: hidden;
+      background: #111110;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 22px 48px rgba(15, 14, 12, 0.34);
+      opacity: 0;
+      transform: translate3d(-9999px, -9999px, 0) scale(0.92);
+      transition: opacity 220ms var(--ease);
+      will-change: transform, opacity;
+    }
+
+    .hover-reel.is-visible {
+      opacity: 1;
+    }
+
+    .hover-reel video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Subtle dark wash over the video so z:20 text crossing over it stays crisp */
+    .hover-reel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(14, 14, 13, 0.22);
+      pointer-events: none;
+    }
+
+    /* When the hover reel is active, gently soften non-hovered sibling text so the focal tile leads */
+    .bento-grid.is-reel-active .tile:not([data-has-reel="true"]) .tile-top,
+    .bento-grid.is-reel-active .tile:not([data-has-reel="true"]) .tile-summary {
+      opacity: 0.62;
+      transition: opacity 240ms var(--ease);
     }
 
     /* ========================================================================
@@ -613,7 +772,7 @@
     </main>
   </div>
 
-  <script src="../data.js?v=20261211b"></script>
+  <script src="../data.js?v=20261211c"></script>
   <script>
     (function () {
       const founders = window.FOUNDERS || [];
@@ -634,6 +793,164 @@
 
       let activeIndex = 0;
       let tabButtons = [];
+      let ambientTimer = null;
+      let ambientFadeTimer = null;
+      let ambientCursor = 0;
+      let gridInteracting = false;
+      let reelRaf = null;
+      let reelActive = false;
+      let reelTarget = { x: 0, y: 0 };
+      let reelCurrent = { x: 0, y: 0 };
+      let reelBoxEl = null;
+      let reelVideoEl = null;
+
+      const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function clearAmbientCycle() {
+        if (ambientTimer) {
+          clearTimeout(ambientTimer);
+          ambientTimer = null;
+        }
+        if (ambientFadeTimer) {
+          clearTimeout(ambientFadeTimer);
+          ambientFadeTimer = null;
+        }
+        projectsGridEl.querySelectorAll(".tile.is-ambient-active").forEach((el) => {
+          el.classList.remove("is-ambient-active");
+        });
+      }
+
+      function scheduleAmbientCycle(initialDelay) {
+        clearAmbientCycle();
+        if (prefersReducedMotion || gridInteracting || reelActive) return;
+
+        const eligible = Array.from(projectsGridEl.querySelectorAll('.tile[data-has-ambient="true"]'));
+        if (!eligible.length) return;
+
+        ambientTimer = setTimeout(() => {
+          if (gridInteracting || reelActive) return;
+          const tile = eligible[ambientCursor % eligible.length];
+          ambientCursor = (ambientCursor + 1) % eligible.length;
+          tile.classList.add("is-ambient-active");
+
+          ambientFadeTimer = setTimeout(() => {
+            tile.classList.remove("is-ambient-active");
+            if (!gridInteracting && !reelActive) {
+              scheduleAmbientCycle(1350);
+            }
+          }, 2600);
+        }, initialDelay);
+      }
+
+      function stopHoverReel() {
+        reelActive = false;
+        projectsGridEl.classList.remove("is-reel-active");
+        if (reelBoxEl) {
+          reelBoxEl.classList.remove("is-visible");
+        }
+        if (reelVideoEl) {
+          reelVideoEl.pause();
+        }
+        if (reelRaf) {
+          cancelAnimationFrame(reelRaf);
+          reelRaf = null;
+        }
+      }
+
+      function animateHoverReel() {
+        if (!reelActive || !reelBoxEl) {
+          reelRaf = null;
+          return;
+        }
+        reelCurrent.x += (reelTarget.x - reelCurrent.x) * 0.16;
+        reelCurrent.y += (reelTarget.y - reelCurrent.y) * 0.16;
+        reelBoxEl.style.transform = `translate3d(${reelCurrent.x.toFixed(1)}px, ${reelCurrent.y.toFixed(1)}px, 0)`;
+        reelRaf = requestAnimationFrame(animateHoverReel);
+      }
+
+      function bindProjectInteractions() {
+        stopHoverReel();
+        clearAmbientCycle();
+        gridInteracting = false;
+        ambientCursor = 0;
+
+        reelBoxEl = projectsGridEl.querySelector(".hover-reel");
+        reelVideoEl = reelBoxEl ? reelBoxEl.querySelector("video") : null;
+
+        const onGridEnter = () => {
+          gridInteracting = true;
+          clearAmbientCycle();
+        };
+        const onGridLeave = () => {
+          gridInteracting = false;
+          stopHoverReel();
+          scheduleAmbientCycle(1400);
+        };
+
+        projectsGridEl.onpointerenter = onGridEnter;
+        projectsGridEl.onpointerleave = onGridLeave;
+        projectsGridEl.onfocusin = onGridEnter;
+        projectsGridEl.onfocusout = (e) => {
+          if (!projectsGridEl.contains(e.relatedTarget)) {
+            gridInteracting = false;
+            stopHoverReel();
+            scheduleAmbientCycle(1400);
+          }
+        };
+
+        const reelTiles = projectsGridEl.querySelectorAll('.tile[data-has-reel="true"]');
+        reelTiles.forEach((tile) => {
+          const videoSrc = tile.dataset.reelSrc;
+          if (!videoSrc || !reelBoxEl || !reelVideoEl) return;
+
+          const positionFromPointer = (clientX, clientY, snap) => {
+            const rect = projectsGridEl.getBoundingClientRect();
+            const boxW = reelBoxEl.offsetWidth || 348;
+            const boxH = reelBoxEl.offsetHeight || 196;
+            // Offset slightly so the rectangle overlaps neighboring tiles cleanly
+            let x = clientX - rect.left - boxW * 0.45;
+            let y = clientY - rect.top - boxH * 0.55;
+            x = Math.max(-16, Math.min(rect.width - boxW + 16, x));
+            y = Math.max(-24, Math.min(rect.height - boxH + 24, y));
+            reelTarget.x = x;
+            reelTarget.y = y;
+            if (snap) {
+              reelCurrent.x = x;
+              reelCurrent.y = y;
+              reelBoxEl.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+            }
+          };
+
+          tile.addEventListener("pointerenter", (e) => {
+            if (e.pointerType === "touch") return;
+            gridInteracting = true;
+            clearAmbientCycle();
+            reelActive = true;
+            projectsGridEl.classList.add("is-reel-active");
+            if (reelVideoEl.getAttribute("src") !== videoSrc) {
+              reelVideoEl.setAttribute("src", videoSrc);
+            }
+            reelVideoEl.muted = true;
+            reelVideoEl.play().catch(() => {});
+            positionFromPointer(e.clientX, e.clientY, true);
+            reelBoxEl.classList.add("is-visible");
+            if (!prefersReducedMotion && !reelRaf) {
+              reelRaf = requestAnimationFrame(animateHoverReel);
+            }
+          });
+
+          tile.addEventListener("pointermove", (e) => {
+            if (!reelActive || e.pointerType === "touch") return;
+            positionFromPointer(e.clientX, e.clientY, prefersReducedMotion);
+          });
+
+          tile.addEventListener("pointerleave", () => {
+            stopHoverReel();
+          });
+        });
+
+        scheduleAmbientCycle(1700);
+      }
 
       function esc(str) {
         return String(str)
@@ -703,29 +1020,47 @@
           </div>
         `;
 
-        projectsGridEl.innerHTML = f.projects
-          .map((p) => {
-            const span = p.span || 6;
-            const tone = p.tone || "light";
-            return `
-              <a
-                class="tile"
-                href="${esc(p.url)}"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-tone="${esc(tone)}"
-                data-span="${esc(span)}"
-                style="--span: ${Number(span)}"
-              >
-                <div>
-                  <span class="tile-domain">${esc(p.domain)}</span>
-                  <h3 class="tile-title">${esc(p.title)}</h3>
-                </div>
-                <p class="tile-summary">${esc(p.summary)}</p>
-              </a>
-            `;
-          })
-          .join("");
+        projectsGridEl.innerHTML =
+          f.projects
+            .map((p) => {
+              const span = p.span || 6;
+              const tone = p.tone || "light";
+              const hasReel = Boolean(p.hoverVideo);
+              const hasAmbient = Boolean(p.ambientImage);
+              const ambientMarkup = hasAmbient
+                ? `<div class="tile-ambient" aria-hidden="true"><div class="tile-ambient-img" style="background-image:url('../${esc(p.ambientImage)}')"></div></div>`
+                : "";
+              const reelCue = hasReel ? `<span class="tile-reel-cue">Hover for Reel</span>` : "";
+              return `
+                <a
+                  class="tile"
+                  href="${esc(p.url)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-tone="${esc(tone)}"
+                  data-span="${esc(span)}"
+                  data-has-reel="${hasReel}"
+                  data-has-ambient="${hasAmbient}"
+                  ${hasReel ? `data-reel-src="../${esc(p.hoverVideo)}"` : ""}
+                  style="--span: ${Number(span)}"
+                >
+                  <span class="tile-bg" aria-hidden="true"></span>
+                  ${ambientMarkup}
+                  <div class="tile-top">
+                    <div class="tile-domain-row">
+                      <span class="tile-domain">${esc(p.domain)}</span>
+                      ${reelCue}
+                    </div>
+                    <h3 class="tile-title">${esc(p.title)}</h3>
+                  </div>
+                  <p class="tile-summary">${esc(p.summary)}</p>
+                </a>
+              `;
+            })
+            .join("") +
+          `<div class="hover-reel" aria-hidden="true"><video muted loop playsinline preload="metadata"></video></div>`;
+
+        bindProjectInteractions();
 
         expEl.innerHTML = f.experience
           .map((e) => {
