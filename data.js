@@ -15,36 +15,31 @@ window.FOUNDERS = [
         title: "Intelligent Document Processing",
         domain: "Enterprise Automation · Applied AI",
         summary: "Automates extraction, classification, and validation of invoices, purchase orders, and financial documents—reducing manual admin work and feeding structured data into business workflows.",
-        url: "https://mahimator.netlify.app",
-        media: { type: "image", src: "https://mahimator.netlify.app/assets/projects/belief-network-simulation/image1.webp" }
+        url: "https://mahimator.netlify.app"
       },
       {
         title: "HelloScan",
         domain: "Computer Vision · Business Data Automation",
         summary: "Mobile capture solution converting physical business cards into structured, validated digital records for corporate networking, event lead acquisition, and CRM pipelines.",
-        url: "https://mahimator.netlify.app",
-        media: null
+        url: "https://mahimator.netlify.app"
       },
       {
         title: "GOLDD1080",
         domain: "Digital Systems · Local-First macOS",
         summary: "Native SwiftUI macOS application uniting task planning, focus workflows, and contextual on-device AI assistance inside a calm, low-overwhelm interface with full local data ownership.",
-        url: "https://mahimator.netlify.app",
-        media: { type: "image", src: "https://mahimator.netlify.app/assets/projects/goldd1080/focus.webp" }
+        url: "https://mahimator.netlify.app"
       },
       {
         title: "ESRT–ALOU",
         domain: "Robotics · Embedded Tech · SSIP Innovation",
         summary: "Interdisciplinary SSIP innovation project at GSFC University building an interactive emotional-support robotic companion—integrating embedded hardware, software intelligence, and human-centered design.",
-        url: "https://mahimator.netlify.app",
-        media: { type: "image", src: "https://mahimator.netlify.app/assets/projects/3d-environments/3drender1.webp" }
+        url: "https://mahimator.netlify.app"
       },
       {
         title: "Short Films & Visual Storytelling",
         domain: "Direction · IFP & Independent Film",
         summary: "Directed three narrative short films—including two India Film Project (IFP) entries—in collaboration with Chandraveer Singh Solanki on scriptwriting, shoots, and sound design. Honored with ZICA Vadodara's Art of the Period Award in both Storytelling and Animation.",
-        url: "https://mahimator.netlify.app",
-        media: { type: "image", src: "https://mahimator.netlify.app/assets/projects/films/films1.webp" }
+        url: "https://mahimator.netlify.app"
       }
     ],
     experience: [
@@ -59,12 +54,13 @@ window.FOUNDERS = [
         role: "Brand Systems & Digital Design",
         meta: "Vadodara, India",
         summary: "Delivered cohesive brand systems, visual communication, and client digital campaigns—including creative and digital work for international clients such as TAPECT (Dubai)."
-      },
+      }
+    ],
+    recognition: [
       {
-        company: "ZICA, Vadodara",
-        role: "Art of the Period Award — Storytelling & Animation",
-        meta: "Recognition",
-        summary: "Awarded in two categories—Storytelling and Animation—recognizing narrative craft, visual direction, and execution."
+        title: "Art of the Period Award — Storytelling & Animation",
+        issuer: "ZICA, Vadodara",
+        summary: "Honored across two categories—Storytelling and Animation—for narrative craft, visual direction, and execution."
       }
     ]
   },
@@ -114,8 +110,7 @@ window.FOUNDERS = [
         title: "IFP & Independent Short Films",
         domain: "Sound Design · Scriptwriting · Production",
         summary: "Collaborated with Madhav Trivedi across three narrative short films (including two India Film Project entries), contributing scriptwriting, on-set production, and sound design.",
-        url: "https://github.com/Blackx16",
-        media: { type: "image", src: "https://mahimator.netlify.app/assets/projects/films/films1.webp" }
+        url: "https://github.com/Blackx16"
       }
     ],
     experience: [
@@ -167,8 +162,7 @@ window.FOUNDERS = [
         title: "ESRT–ALOU",
         domain: "Robotics · Embedded Tech · SSIP Innovation",
         summary: "Interdisciplinary SSIP-backed innovation project at GSFC University combining embedded hardware, software intelligence, and human-centered design into an interactive robotic companion.",
-        url: "https://github.com/theerthkr",
-        media: { type: "image", src: "https://mahimator.netlify.app/assets/projects/3d-environments/3drender1.webp" }
+        url: "https://github.com/theerthkr"
       }
     ],
     experience: [
