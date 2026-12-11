@@ -10,7 +10,6 @@
   <style>
     :root {
       --bg: #e2ddd3;
-      --surface: #dad4c8;
       --ink: #181817;
       --ink-muted: #55524b;
       --rule: rgba(24, 24, 23, 0.22);
@@ -122,7 +121,7 @@
     .top-link:hover { color: var(--accent); }
 
     /* ========================================================================
-       #about First-Viewport Spread (Aligned Statement + Tall Portrait)
+       #about First-Viewport Spread
        ======================================================================== */
     .about-spread {
       display: grid;
@@ -232,187 +231,247 @@
     }
 
     /* ========================================================================
-       Featured Editorial Grid (Projects — Clean Titles at Rest, Hover/Click Reveal)
+       designisfunny.co-Style Kinetic Hover Project Rows + Floating Media Preview
        ======================================================================== */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .proj-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
       border-top: 1px solid var(--rule);
-      border-left: 1px solid var(--rule);
     }
 
-    .proj-tile {
-      position: relative;
-      border-right: 1px solid var(--rule);
+    .proj-item {
       border-bottom: 1px solid var(--rule);
-      min-height: 230px;
-      overflow: hidden;
-      cursor: pointer;
+    }
+
+    .proj-row {
+      appearance: none;
+      width: 100%;
       background: transparent;
-      transition: background-color 280ms var(--ease);
+      border: 0;
+      text-align: left;
+      cursor: pointer;
+      padding: 24px 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto 24px;
+      align-items: center;
+      gap: 10px 28px;
+      color: var(--ink);
+      transition:
+        background-color 260ms var(--ease),
+        color 260ms var(--ease),
+        padding 260ms var(--ease);
     }
 
-    .proj-tile.is-featured {
-      grid-column: 1 / -1;
-      min-height: 260px;
-      background: rgba(24, 24, 23, 0.035);
+    .proj-row:hover,
+    .proj-item.is-open .proj-row {
+      background: var(--accent);
+      color: var(--accent-ink);
+      padding-left: 20px;
+      padding-right: 20px;
     }
 
-    .proj-tile.is-odd-last {
-      grid-column: 1 / -1;
-    }
-
-    .proj-tile:focus-visible {
+    .proj-row:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: -2px;
     }
 
-    /* Resting face: ultra-clean title + domain only */
-    .tile-front {
-      position: relative;
-      z-index: 1;
-      height: 100%;
-      padding: 32px 34px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 24px;
-      transition: opacity 240ms var(--ease), transform 280ms var(--ease);
-    }
-
-    .tile-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .tile-domain {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--accent);
-      transition: color var(--dur) var(--ease);
-    }
-
-    .tile-plus {
-      font-size: 18px;
-      line-height: 1;
-      color: var(--ink-muted);
-      opacity: 0.6;
-    }
-
-    .tile-title {
-      margin: 0;
-      font-family: "Manrope", sans-serif;
-      font-size: clamp(24px, 2.5vw, 34px);
-      font-weight: 500;
-      line-height: 1.08;
+    /* Dual-layer kinetic text roll on hover (Synthetic Theatre / Headspace effect) */
+    .kinetic-wrap {
+      display: block;
+      overflow: hidden;
+      height: 1.18em;
+      font-size: clamp(24px, 3vw, 42px);
+      line-height: 1.18;
       letter-spacing: -0.025em;
-      color: var(--ink);
-      max-width: 24ch;
     }
 
-    .proj-tile.is-featured .tile-title {
+    .kinetic-track {
+      display: block;
+      transition: transform 360ms var(--ease);
+    }
+
+    .kinetic-line {
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .kinetic-line.primary {
+      font-family: "Manrope", sans-serif;
+      font-weight: 500;
+    }
+
+    .kinetic-line.hover-face {
       font-family: "Instrument Serif", Georgia, serif;
+      font-style: italic;
       font-weight: 400;
-      font-size: clamp(36px, 4.4vw, 58px);
-      line-height: 1.0;
-      letter-spacing: -0.015em;
-      max-width: 22ch;
+      font-size: 1.08em;
+      letter-spacing: -0.01em;
     }
 
-    /* Hover / Active Poppy Reveal Panel (Zero Layout Shift) */
-    .tile-reveal {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      background: var(--accent);
-      color: var(--accent-ink);
-      padding: 30px 34px;
+    .proj-row:hover .kinetic-track,
+    .proj-item.is-open .kinetic-track {
+      transform: translateY(-50%);
+    }
+
+    .proj-domain {
+      font-size: 13.5px;
+      font-weight: 600;
+      opacity: 0.72;
+      white-space: nowrap;
+      text-align: right;
+      transition: opacity 200ms var(--ease);
+    }
+
+    .proj-row:hover .proj-domain,
+    .proj-item.is-open .proj-domain {
+      opacity: 0.92;
+    }
+
+    .proj-plus {
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 1;
+      text-align: center;
+      opacity: 0.75;
+    }
+
+    /* Inline Expanded Drawer (Click/Tap on Desktop & Mobile) */
+    .proj-drawer {
+      display: none;
+      padding: 24px 20px 28px;
+      background: rgba(24, 24, 23, 0.045);
+      gap: 28px;
+      align-items: center;
+    }
+
+    .proj-item.is-open .proj-drawer {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+    }
+
+    .proj-item.is-open .proj-drawer.no-media {
+      grid-template-columns: 1fr;
+    }
+
+    .drawer-copy {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       gap: 16px;
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      transition:
-        opacity 240ms var(--ease),
-        transform 280ms var(--ease),
-        background-color var(--dur) var(--ease);
     }
 
-    @media (hover: hover) {
-      .proj-tile:hover .tile-reveal {
-        opacity: 1;
-        transform: translateY(0);
-        pointer-events: auto;
-      }
-      .proj-tile:hover .tile-front {
-        opacity: 0;
-        transform: translateY(-6px);
-      }
-    }
-
-    .proj-tile.is-open .tile-reveal {
-      opacity: 1;
-      transform: translateY(0);
-      pointer-events: auto;
-    }
-
-    .proj-tile.is-open .tile-front {
-      opacity: 0;
-      transform: translateY(-6px);
-    }
-
-    .reveal-title {
-      margin: 0 0 10px;
-      font-family: "Manrope", sans-serif;
-      font-size: clamp(20px, 2vw, 24px);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-    }
-
-    .reveal-summary {
+    .drawer-summary {
       margin: 0;
-      font-size: 15px;
-      line-height: 1.58;
-      color: rgba(255, 255, 255, 0.92);
-      max-width: 62ch;
+      font-size: 16px;
+      line-height: 1.62;
+      color: var(--ink-muted);
+      max-width: 60ch;
     }
 
-    .reveal-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.24);
-    }
-
-    .reveal-domain {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.8);
-    }
-
-    .reveal-link {
+    .drawer-link {
+      width: fit-content;
       font-size: 13.5px;
       font-weight: 700;
-      color: #ffffff;
+      color: var(--accent);
       text-decoration: none;
-      border-bottom: 1.5px solid rgba(255, 255, 255, 0.7);
+      border-bottom: 1.5px solid currentColor;
       padding-bottom: 2px;
-      white-space: nowrap;
     }
 
-    .reveal-link:hover {
-      border-bottom-color: #ffffff;
+    .drawer-media {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #181817;
+      border-radius: 4px;
+    }
+
+    .drawer-media img,
+    .drawer-media video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ========================================================================
+       Floating Cursor-Following Media Preview (Images, GIFs & Videos)
+       ======================================================================== */
+    .hover-stage {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 360px;
+      height: 228px;
+      pointer-events: none;
+      z-index: 90;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #181817;
+      box-shadow: 0 24px 56px rgba(18, 17, 15, 0.32);
+      opacity: 0;
+      will-change: transform, opacity;
+      transition: opacity 220ms var(--ease);
+    }
+
+    .hover-stage.is-visible {
+      opacity: 1;
+    }
+
+    .hover-stage-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform: scale(0.92);
+      transition: transform 320ms var(--ease);
+    }
+
+    .hover-stage.is-visible .hover-stage-inner {
+      transform: scale(1);
+    }
+
+    .hover-stage img,
+    .hover-stage video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hover-fallback {
+      width: 100%;
+      height: 100%;
+      background: var(--ink);
+      color: #f4f1ea;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-top: 4px solid var(--accent);
+    }
+
+    .hover-fallback-domain {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(244, 241, 234, 0.72);
+    }
+
+    .hover-fallback-title {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-style: italic;
+      font-size: 32px;
+      line-height: 1.05;
+      color: #ffffff;
+    }
+
+    @media (hover: none), (max-width: 900px) {
+      .hover-stage {
+        display: none !important;
+      }
     }
 
     /* ========================================================================
@@ -433,14 +492,8 @@
       gap: 8px;
     }
 
-    .exp-col:first-child {
-      padding-left: 0;
-    }
-
-    .exp-col:last-child {
-      border-right: 0;
-      padding-right: 0;
-    }
+    .exp-col:first-child { padding-left: 0; }
+    .exp-col:last-child { border-right: 0; padding-right: 0; }
 
     .exp-meta {
       font-size: 11.5px;
@@ -491,22 +544,24 @@
         gap: 32px;
       }
 
-      .portrait-wrap {
-        max-width: 260px;
+      .portrait-wrap { max-width: 260px; }
+
+      .proj-row {
+        grid-template-columns: minmax(0, 1fr) 24px;
       }
 
-      .projects-grid {
+      .proj-domain {
+        grid-column: 1 / -1;
+        order: 3;
+        text-align: left;
+        white-space: normal;
+      }
+
+      .proj-item.is-open .proj-drawer {
         grid-template-columns: 1fr;
       }
 
-      .proj-tile,
-      .proj-tile.is-featured {
-        min-height: 210px;
-      }
-
-      .exp-strip {
-        grid-template-columns: 1fr;
-      }
+      .exp-strip { grid-template-columns: 1fr; }
 
       .exp-col,
       .exp-col:first-child,
@@ -516,19 +571,20 @@
         border-bottom: 1px solid var(--rule);
       }
 
-      .exp-col:last-child {
-        border-bottom: 0;
-      }
+      .exp-col:last-child { border-bottom: 0; }
     }
 
     @media (max-width: 560px) {
-      .tabs {
-        gap: 6px 20px;
+      .tabs { gap: 6px 20px; }
+
+      .proj-row:hover,
+      .proj-item.is-open .proj-row {
+        padding-left: 14px;
+        padding-right: 14px;
       }
 
-      .tile-front,
-      .tile-reveal {
-        padding: 24px 22px;
+      .proj-drawer {
+        padding: 18px 14px 22px;
       }
     }
 
@@ -553,9 +609,9 @@
       <section class="block" aria-labelledby="projects-label">
         <div class="block-header">
           <h2 class="block-label" id="projects-label">Selected Projects</h2>
-          <p class="block-hint">Hover or tap any project for details</p>
+          <p class="block-hint">Hover to preview · Click to read</p>
         </div>
-        <div class="projects-grid" id="projects-grid"></div>
+        <ol class="proj-list" id="projects-list"></ol>
       </section>
 
       <section class="block" aria-labelledby="exp-label">
@@ -567,7 +623,12 @@
     </main>
   </div>
 
-  <script src="../data.js?v=20261211"></script>
+  <!-- Floating cursor-following media stage (images, GIFs & looping videos) -->
+  <div class="hover-stage" id="hover-stage" aria-hidden="true">
+    <div class="hover-stage-inner" id="hover-stage-inner"></div>
+  </div>
+
+  <script src="../data.js?v=20261211-2"></script>
   <script>
     (function () {
       const founders = window.FOUNDERS || [];
@@ -575,8 +636,10 @@
       const topLinkEl = document.getElementById("top-link");
       const panelEl = document.getElementById("founder-panel");
       const aboutEl = document.getElementById("about-spread");
-      const projectsGridEl = document.getElementById("projects-grid");
+      const projectsListEl = document.getElementById("projects-list");
       const expStripEl = document.getElementById("exp-strip");
+      const stageEl = document.getElementById("hover-stage");
+      const stageInnerEl = document.getElementById("hover-stage-inner");
 
       const STATEMENTS = {
         madhav: '<em>Madhav Trivedi</em> works across enterprise automation, applied AI, and visual storytelling. Currently @ <span class="hl">Grant Thornton</span>.',
@@ -587,6 +650,41 @@
       let activeIndex = 0;
       let tabButtons = [];
 
+      // Smooth spring-damped cursor tracking for floating preview stage
+      let targetX = 0, targetY = 0, curX = 0, curY = 0;
+      let stageActive = false;
+      let rafId = null;
+
+      function animateStage() {
+        const dx = targetX - curX;
+        const dy = targetY - curY;
+        curX += dx * 0.16;
+        curY += dy * 0.16;
+        const tilt = Math.max(-3.5, Math.min(3.5, dx * 0.08));
+        stageEl.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0) rotate(${tilt.toFixed(2)}deg)`;
+        if (stageActive || Math.abs(dx) > 0.3 || Math.abs(dy) > 0.3) {
+          rafId = requestAnimationFrame(animateStage);
+        } else {
+          rafId = null;
+        }
+      }
+
+      function positionStageFromEvent(e) {
+        const stageW = 360, stageH = 228, pad = 22;
+        let x = e.clientX + 28;
+        let y = e.clientY - stageH * 0.52;
+        if (x + stageW + pad > window.innerWidth) {
+          x = e.clientX - stageW - 28;
+        }
+        y = Math.max(pad, Math.min(window.innerHeight - stageH - pad, y));
+        targetX = x;
+        targetY = y;
+        if (!stageActive) {
+          curX = x;
+          curY = y;
+        }
+      }
+
       function esc(str) {
         return String(str)
           .replace(/&/g, "&amp;")
@@ -594,6 +692,35 @@
           .replace(/>/g, "&gt;")
           .replace(/"/g, "&quot;")
           .replace(/'/g, "&#39;");
+      }
+
+      function renderMediaMarkup(project) {
+        const m = project.media;
+        if (m && m.src) {
+          if (m.type === "video") {
+            return `<video src="${esc(m.src)}" autoplay loop muted playsinline></video>`;
+          }
+          return `<img src="${esc(m.src)}" alt="${esc(project.title)}" />`;
+        }
+        return `
+          <div class="hover-fallback">
+            <span class="hover-fallback-domain">${esc(project.domain)}</span>
+            <span class="hover-fallback-title">${esc(project.title)}</span>
+          </div>
+        `;
+      }
+
+      function showStage(project, e) {
+        stageInnerEl.innerHTML = renderMediaMarkup(project);
+        positionStageFromEvent(e);
+        stageActive = true;
+        stageEl.classList.add("is-visible");
+        if (!rafId) rafId = requestAnimationFrame(animateStage);
+      }
+
+      function hideStage() {
+        stageActive = false;
+        stageEl.classList.remove("is-visible");
       }
 
       function mountTabs() {
@@ -634,6 +761,7 @@
       }
 
       function renderFounder(f, animate) {
+        hideStage();
         document.body.setAttribute("data-theme", f.theme);
         panelEl.setAttribute("aria-labelledby", `tab-${f.id}`);
 
@@ -655,63 +783,58 @@
           </div>
         `;
 
-        // Remaining count after featured #0 determines if the last tile should span full width
-        const remainingCount = f.projects.length - 1;
-        const lastIsOdd = remainingCount > 0 && remainingCount % 2 === 1;
-
-        projectsGridEl.innerHTML = f.projects
-          .map((p, i) => {
-            const featured = i === 0;
-            const oddLast = !featured && lastIsOdd && i === f.projects.length - 1;
-            const classes = [
-              "proj-tile",
-              featured ? "is-featured" : "",
-              oddLast ? "is-odd-last" : ""
-            ]
-              .filter(Boolean)
-              .join(" ");
-
+        projectsListEl.innerHTML = f.projects
+          .map((p, idx) => {
+            const hasMedia = Boolean(p.media && p.media.src);
+            const mediaHtml = hasMedia ? `<div class="drawer-media">${renderMediaMarkup(p)}</div>` : "";
             return `
-              <article class="${classes}" tabindex="0" role="button" aria-expanded="false">
-                <div class="tile-front">
-                  <div class="tile-top">
-                    <span class="tile-domain">${esc(p.domain)}</span>
-                    <span class="tile-plus" aria-hidden="true">+</span>
+              <li class="proj-item" data-pidx="${idx}">
+                <button type="button" class="proj-row" aria-expanded="false">
+                  <span class="kinetic-wrap">
+                    <span class="kinetic-track">
+                      <span class="kinetic-line primary">${esc(p.title)}</span>
+                      <span class="kinetic-line hover-face" aria-hidden="true">${esc(p.title)}</span>
+                    </span>
+                  </span>
+                  <span class="proj-domain">${esc(p.domain)}</span>
+                  <span class="proj-plus" aria-hidden="true">+</span>
+                </button>
+                <div class="proj-drawer${hasMedia ? "" : " no-media"}">
+                  <div class="drawer-copy">
+                    <p class="drawer-summary">${esc(p.summary)}</p>
+                    <a class="drawer-link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Open project</a>
                   </div>
-                  <h3 class="tile-title">${esc(p.title)}</h3>
+                  ${mediaHtml}
                 </div>
-                <div class="tile-reveal">
-                  <div>
-                    <h3 class="reveal-title">${esc(p.title)}</h3>
-                    <p class="reveal-summary">${esc(p.summary)}</p>
-                  </div>
-                  <div class="reveal-footer">
-                    <span class="reveal-domain">${esc(p.domain)}</span>
-                    <a class="reveal-link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Open project</a>
-                  </div>
-                </div>
-              </article>
+              </li>
             `;
           })
           .join("");
 
-        projectsGridEl.querySelectorAll(".proj-tile").forEach((tile) => {
-          const toggle = () => {
-            const wasOpen = tile.classList.contains("is-open");
-            projectsGridEl.querySelectorAll(".proj-tile.is-open").forEach((t) => {
-              t.classList.remove("is-open");
-              t.setAttribute("aria-expanded", "false");
+        projectsListEl.querySelectorAll(".proj-item").forEach((li) => {
+          const p = f.projects[Number(li.dataset.pidx)];
+          const btn = li.querySelector(".proj-row");
+
+          btn.addEventListener("mouseenter", (e) => {
+            if (!li.classList.contains("is-open")) showStage(p, e);
+          });
+          btn.addEventListener("mousemove", (e) => {
+            if (stageActive) positionStageFromEvent(e);
+          });
+          btn.addEventListener("mouseleave", hideStage);
+
+          btn.addEventListener("click", () => {
+            const wasOpen = li.classList.contains("is-open");
+            projectsListEl.querySelectorAll(".proj-item.is-open").forEach((other) => {
+              other.classList.remove("is-open");
+              other.querySelector(".proj-row").setAttribute("aria-expanded", "false");
+              other.querySelector(".proj-plus").textContent = "+";
             });
             if (!wasOpen) {
-              tile.classList.add("is-open");
-              tile.setAttribute("aria-expanded", "true");
-            }
-          };
-          tile.addEventListener("click", toggle);
-          tile.addEventListener("keydown", (e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              toggle();
+              li.classList.add("is-open");
+              btn.setAttribute("aria-expanded", "true");
+              li.querySelector(".proj-plus").textContent = "−";
+              hideStage();
             }
           });
         });
@@ -755,6 +878,7 @@
 
       mountTabs();
       window.addEventListener("hashchange", initFromHash);
+      window.addEventListener("scroll", hideStage, { passive: true });
       initFromHash();
     })();
   </script>
