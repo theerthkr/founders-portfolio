@@ -12,7 +12,7 @@
       --bg: #e2ddd3;
       --ink: #181817;
       --ink-muted: #55524b;
-      --rule: rgba(24, 24, 23, 0.22);
+      --rule: rgba(24, 24, 23, 0.2);
 
       /* Founder poppy spot colors (high saturation, controlled luminance) */
       --accent: #d63b1a;
@@ -46,9 +46,9 @@
     }
 
     .shell {
-      max-width: 1280px;
+      max-width: 1320px;
       margin: 0 auto;
-      padding: 0 clamp(20px, 4vw, 56px) 96px;
+      padding: 0 clamp(20px, 4vw, 56px) 104px;
     }
 
     /* ========================================================================
@@ -127,7 +127,7 @@
       display: grid;
       grid-template-columns: minmax(0, 1.45fr) minmax(240px, 340px);
       gap: clamp(32px, 5vw, 72px);
-      padding: clamp(40px, 6vh, 68px) 0 clamp(52px, 7vh, 76px);
+      padding: clamp(40px, 6vh, 68px) 0 clamp(56px, 8vh, 88px);
       align-items: start;
     }
 
@@ -203,19 +203,11 @@
        Section Labels
        ======================================================================== */
     .block + .block {
-      margin-top: 72px;
-    }
-
-    .block-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 18px;
+      margin-top: 84px;
     }
 
     .block-label {
-      margin: 0;
+      margin: 0 0 20px;
       font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.12em;
@@ -223,136 +215,191 @@
       color: var(--ink-muted);
     }
 
-    .block-hint {
-      margin: 0;
-      font-size: 12.5px;
-      color: var(--ink-muted);
-      opacity: 0.75;
-    }
-
     /* ========================================================================
-       designisfunny.co-Style Kinetic Hover Project Rows + Floating Media Preview
+       Exact designisfunny.co/#work List Effect:
+       - Sibling rows gently dim when hovering any item
+       - 12-column row: Title (6) | Skills (4) | Category → Diagonal Arrow (2)
+       - Upright title slides up; italic title rises from below
+       - Animated poppy bottom rule sweeps left-to-right
+       - Floating cursor-following Image / GIF / Video stage
        ======================================================================== */
-    .proj-list {
+    .work-list {
       list-style: none;
       margin: 0;
       padding: 0;
       border-top: 1px solid var(--rule);
     }
 
-    .proj-item {
+    .work-item {
+      position: relative;
       border-bottom: 1px solid var(--rule);
+      transition: opacity 260ms var(--ease);
     }
 
-    .proj-row {
+    /* Exact designisfunny.co sibling dim on hover */
+    @media (hover: hover) {
+      .work-list:hover .work-item:not(:hover):not(.is-open) {
+        opacity: 0.26;
+      }
+    }
+
+    /* Animated poppy bottom hairline rule */
+    .work-item::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 420ms var(--ease), background-color var(--dur) var(--ease);
+      pointer-events: none;
+    }
+
+    .work-item:hover::after,
+    .work-item.is-open::after {
+      transform: scaleX(1);
+    }
+
+    .work-trigger {
       appearance: none;
       width: 100%;
       background: transparent;
       border: 0;
       text-align: left;
       cursor: pointer;
-      padding: 24px 0;
+      padding: 32px 0;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto 24px;
+      grid-template-columns: 6fr 4fr 2fr;
       align-items: center;
-      gap: 10px 28px;
+      gap: 12px 28px;
       color: var(--ink);
-      transition:
-        background-color 260ms var(--ease),
-        color 260ms var(--ease),
-        padding 260ms var(--ease);
     }
 
-    .proj-row:hover,
-    .proj-item.is-open .proj-row {
-      background: var(--accent);
-      color: var(--accent-ink);
-      padding-left: 20px;
-      padding-right: 20px;
-    }
-
-    .proj-row:focus-visible {
+    .work-trigger:focus-visible {
       outline: 2px solid var(--accent);
-      outline-offset: -2px;
+      outline-offset: 4px;
     }
 
-    /* Dual-layer kinetic text roll on hover (Synthetic Theatre / Headspace effect) */
-    .kinetic-wrap {
+    /* Col 1: Upright → Italic vertical title roll */
+    .work-title-slot {
+      position: relative;
       display: block;
       overflow: hidden;
-      height: 1.18em;
+      height: 1.2em;
       font-size: clamp(24px, 3vw, 42px);
-      line-height: 1.18;
+      line-height: 1.2;
       letter-spacing: -0.025em;
     }
 
-    .kinetic-track {
-      display: block;
-      transition: transform 360ms var(--ease);
-    }
-
-    .kinetic-line {
+    .work-title-upright,
+    .work-title-italic {
       display: block;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      transition: transform 420ms var(--ease);
     }
 
-    .kinetic-line.primary {
+    .work-title-upright {
       font-family: "Manrope", sans-serif;
       font-weight: 500;
     }
 
-    .kinetic-line.hover-face {
+    .work-title-italic {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
       font-family: "Instrument Serif", Georgia, serif;
       font-style: italic;
       font-weight: 400;
-      font-size: 1.08em;
+      font-size: 1.1em;
       letter-spacing: -0.01em;
+      color: var(--accent);
     }
 
-    .proj-row:hover .kinetic-track,
-    .proj-item.is-open .kinetic-track {
-      transform: translateY(-50%);
+    .work-trigger:hover .work-title-upright,
+    .work-item.is-open .work-title-upright {
+      transform: translateY(-100%);
     }
 
-    .proj-domain {
-      font-size: 13.5px;
-      font-weight: 600;
-      opacity: 0.72;
+    .work-trigger:hover .work-title-italic,
+    .work-item.is-open .work-title-italic {
+      transform: translateY(-100%);
+    }
+
+    /* Col 2: Clean skill / domain metadata */
+    .work-skills {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      transition: transform 420ms var(--ease), color 260ms var(--ease);
+    }
+
+    .work-trigger:hover .work-skills,
+    .work-item.is-open .work-skills {
+      color: var(--ink);
+      transform: translateX(6px);
+    }
+
+    /* Col 3: Type label swaps smoothly to bold diagonal arrow */
+    .work-right {
+      position: relative;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      overflow: hidden;
+      height: 30px;
+    }
+
+    .work-type {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
       white-space: nowrap;
-      text-align: right;
-      transition: opacity 200ms var(--ease);
+      transition: transform 360ms var(--ease), opacity 260ms var(--ease);
     }
 
-    .proj-row:hover .proj-domain,
-    .proj-item.is-open .proj-domain {
-      opacity: 0.92;
+    .work-arrow {
+      position: absolute;
+      right: 0;
+      width: 24px;
+      height: 24px;
+      color: var(--accent);
+      transform: translate(-12px, 12px);
+      opacity: 0;
+      transition: transform 360ms var(--ease), opacity 260ms var(--ease);
     }
 
-    .proj-plus {
-      font-size: 20px;
-      font-weight: 400;
-      line-height: 1;
-      text-align: center;
-      opacity: 0.75;
+    .work-trigger:hover .work-type,
+    .work-item.is-open .work-type {
+      transform: translateY(-120%);
+      opacity: 0;
     }
 
-    /* Inline Expanded Drawer (Click/Tap on Desktop & Mobile) */
-    .proj-drawer {
+    .work-trigger:hover .work-arrow,
+    .work-item.is-open .work-arrow {
+      transform: translate(0, 0);
+      opacity: 1;
+    }
+
+    /* Inline Expanded Drawer (on click/tap) */
+    .work-drawer {
       display: none;
-      padding: 24px 20px 28px;
-      background: rgba(24, 24, 23, 0.045);
-      gap: 28px;
+      padding: 4px 0 34px;
+      gap: 32px;
       align-items: center;
     }
 
-    .proj-item.is-open .proj-drawer {
+    .work-item.is-open .work-drawer {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 320px;
+      grid-template-columns: minmax(0, 1fr) 360px;
     }
 
-    .proj-item.is-open .proj-drawer.no-media {
+    .work-item.is-open .work-drawer.no-media {
       grid-template-columns: 1fr;
     }
 
@@ -364,15 +411,15 @@
 
     .drawer-summary {
       margin: 0;
-      font-size: 16px;
+      font-size: 16.5px;
       line-height: 1.62;
       color: var(--ink-muted);
-      max-width: 60ch;
+      max-width: 58ch;
     }
 
     .drawer-link {
       width: fit-content;
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 700;
       color: var(--accent);
       text-decoration: none;
@@ -385,7 +432,6 @@
       aspect-ratio: 16 / 10;
       overflow: hidden;
       background: #181817;
-      border-radius: 4px;
     }
 
     .drawer-media img,
@@ -403,17 +449,16 @@
       position: fixed;
       top: 0;
       left: 0;
-      width: 360px;
-      height: 228px;
+      width: 380px;
+      height: 240px;
       pointer-events: none;
       z-index: 90;
-      border-radius: 6px;
       overflow: hidden;
       background: #181817;
-      box-shadow: 0 24px 56px rgba(18, 17, 15, 0.32);
+      box-shadow: 0 28px 64px rgba(18, 17, 15, 0.28);
       opacity: 0;
       will-change: transform, opacity;
-      transition: opacity 220ms var(--ease);
+      transition: opacity 240ms var(--ease);
     }
 
     .hover-stage.is-visible {
@@ -424,8 +469,8 @@
       width: 100%;
       height: 100%;
       position: relative;
-      transform: scale(0.92);
-      transition: transform 320ms var(--ease);
+      transform: scale(0.9);
+      transition: transform 380ms var(--ease);
     }
 
     .hover-stage.is-visible .hover-stage-inner {
@@ -443,13 +488,13 @@
     .hover-fallback {
       width: 100%;
       height: 100%;
-      background: var(--ink);
+      background: #181817;
       color: #f4f1ea;
-      padding: 24px;
+      padding: 26px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      border-top: 4px solid var(--accent);
+      border-top: 3px solid var(--accent);
     }
 
     .hover-fallback-domain {
@@ -457,14 +502,14 @@
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: rgba(244, 241, 234, 0.72);
+      color: rgba(244, 241, 234, 0.68);
     }
 
     .hover-fallback-title {
       font-family: "Instrument Serif", Georgia, serif;
       font-style: italic;
-      font-size: 32px;
-      line-height: 1.05;
+      font-size: 34px;
+      line-height: 1.04;
       color: #ffffff;
     }
 
@@ -546,18 +591,25 @@
 
       .portrait-wrap { max-width: 260px; }
 
-      .proj-row {
-        grid-template-columns: minmax(0, 1fr) 24px;
+      .work-trigger {
+        grid-template-columns: 1fr auto;
+        padding: 24px 0;
       }
 
-      .proj-domain {
+      .work-skills {
         grid-column: 1 / -1;
         order: 3;
-        text-align: left;
-        white-space: normal;
       }
 
-      .proj-item.is-open .proj-drawer {
+      .work-type { display: none; }
+
+      .work-arrow {
+        position: static;
+        transform: none;
+        opacity: 0.7;
+      }
+
+      .work-item.is-open .work-drawer {
         grid-template-columns: 1fr;
       }
 
@@ -576,16 +628,6 @@
 
     @media (max-width: 560px) {
       .tabs { gap: 6px 20px; }
-
-      .proj-row:hover,
-      .proj-item.is-open .proj-row {
-        padding-left: 14px;
-        padding-right: 14px;
-      }
-
-      .proj-drawer {
-        padding: 18px 14px 22px;
-      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -606,18 +648,13 @@
     <main id="founder-panel" role="tabpanel" aria-live="polite">
       <section class="about-spread" id="about-spread"></section>
 
-      <section class="block" aria-labelledby="projects-label">
-        <div class="block-header">
-          <h2 class="block-label" id="projects-label">Selected Projects</h2>
-          <p class="block-hint">Hover to preview · Click to read</p>
-        </div>
-        <ol class="proj-list" id="projects-list"></ol>
+      <section class="block" id="work" aria-labelledby="projects-label">
+        <h2 class="block-label" id="projects-label">Selected Work</h2>
+        <ul class="work-list" id="projects-list"></ul>
       </section>
 
       <section class="block" aria-labelledby="exp-label">
-        <div class="block-header">
-          <h2 class="block-label" id="exp-label">Experience &amp; Recognition</h2>
-        </div>
+        <h2 class="block-label" id="exp-label">Experience &amp; Recognition</h2>
         <div class="exp-strip" id="exp-strip"></div>
       </section>
     </main>
@@ -628,7 +665,7 @@
     <div class="hover-stage-inner" id="hover-stage-inner"></div>
   </div>
 
-  <script src="../data.js?v=20261211-2"></script>
+  <script src="../data.js?v=20261211-3"></script>
   <script>
     (function () {
       const founders = window.FOUNDERS || [];
@@ -640,6 +677,8 @@
       const expStripEl = document.getElementById("exp-strip");
       const stageEl = document.getElementById("hover-stage");
       const stageInnerEl = document.getElementById("hover-stage-inner");
+
+      const ARROW_SVG = `<svg class="work-arrow" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.2 23.3.7 20.8 17.5 4h-15V.5h21v21H20v-15L3.2 23.3Z"/></svg>`;
 
       const STATEMENTS = {
         madhav: '<em>Madhav Trivedi</em> works across enterprise automation, applied AI, and visual storytelling. Currently @ <span class="hl">Grant Thornton</span>.',
@@ -658,9 +697,9 @@
       function animateStage() {
         const dx = targetX - curX;
         const dy = targetY - curY;
-        curX += dx * 0.16;
-        curY += dy * 0.16;
-        const tilt = Math.max(-3.5, Math.min(3.5, dx * 0.08));
+        curX += dx * 0.14;
+        curY += dy * 0.14;
+        const tilt = Math.max(-4, Math.min(4, dx * 0.08));
         stageEl.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0) rotate(${tilt.toFixed(2)}deg)`;
         if (stageActive || Math.abs(dx) > 0.3 || Math.abs(dy) > 0.3) {
           rafId = requestAnimationFrame(animateStage);
@@ -670,11 +709,11 @@
       }
 
       function positionStageFromEvent(e) {
-        const stageW = 360, stageH = 228, pad = 22;
-        let x = e.clientX + 28;
+        const stageW = 380, stageH = 240, pad = 22;
+        let x = e.clientX + 32;
         let y = e.clientY - stageH * 0.52;
         if (x + stageW + pad > window.innerWidth) {
-          x = e.clientX - stageW - 28;
+          x = e.clientX - stageW - 32;
         }
         y = Math.max(pad, Math.min(window.innerHeight - stageH - pad, y));
         targetX = x;
@@ -692,6 +731,15 @@
           .replace(/>/g, "&gt;")
           .replace(/"/g, "&quot;")
           .replace(/'/g, "&#39;");
+      }
+
+      function splitDomain(domain) {
+        const parts = String(domain || "").split("·").map((s) => s.trim()).filter(Boolean);
+        if (parts.length <= 1) return { skills: domain || "", type: "Case Study" };
+        return {
+          skills: parts.slice(0, -1).join(" · "),
+          type: parts[parts.length - 1]
+        };
       }
 
       function renderMediaMarkup(project) {
@@ -785,21 +833,23 @@
 
         projectsListEl.innerHTML = f.projects
           .map((p, idx) => {
+            const { skills, type } = splitDomain(p.domain);
             const hasMedia = Boolean(p.media && p.media.src);
             const mediaHtml = hasMedia ? `<div class="drawer-media">${renderMediaMarkup(p)}</div>` : "";
             return `
-              <li class="proj-item" data-pidx="${idx}">
-                <button type="button" class="proj-row" aria-expanded="false">
-                  <span class="kinetic-wrap">
-                    <span class="kinetic-track">
-                      <span class="kinetic-line primary">${esc(p.title)}</span>
-                      <span class="kinetic-line hover-face" aria-hidden="true">${esc(p.title)}</span>
-                    </span>
+              <li class="work-item" data-pidx="${idx}">
+                <button type="button" class="work-trigger" aria-expanded="false">
+                  <span class="work-title-slot">
+                    <span class="work-title-upright">${esc(p.title)}</span>
+                    <span class="work-title-italic" aria-hidden="true">${esc(p.title)}</span>
                   </span>
-                  <span class="proj-domain">${esc(p.domain)}</span>
-                  <span class="proj-plus" aria-hidden="true">+</span>
+                  <span class="work-skills">${esc(skills)}</span>
+                  <span class="work-right">
+                    <span class="work-type">${esc(type)}</span>
+                    ${ARROW_SVG}
+                  </span>
                 </button>
-                <div class="proj-drawer${hasMedia ? "" : " no-media"}">
+                <div class="work-drawer${hasMedia ? "" : " no-media"}">
                   <div class="drawer-copy">
                     <p class="drawer-summary">${esc(p.summary)}</p>
                     <a class="drawer-link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Open project</a>
@@ -811,9 +861,9 @@
           })
           .join("");
 
-        projectsListEl.querySelectorAll(".proj-item").forEach((li) => {
+        projectsListEl.querySelectorAll(".work-item").forEach((li) => {
           const p = f.projects[Number(li.dataset.pidx)];
-          const btn = li.querySelector(".proj-row");
+          const btn = li.querySelector(".work-trigger");
 
           btn.addEventListener("mouseenter", (e) => {
             if (!li.classList.contains("is-open")) showStage(p, e);
@@ -825,15 +875,13 @@
 
           btn.addEventListener("click", () => {
             const wasOpen = li.classList.contains("is-open");
-            projectsListEl.querySelectorAll(".proj-item.is-open").forEach((other) => {
+            projectsListEl.querySelectorAll(".work-item.is-open").forEach((other) => {
               other.classList.remove("is-open");
-              other.querySelector(".proj-row").setAttribute("aria-expanded", "false");
-              other.querySelector(".proj-plus").textContent = "+";
+              other.querySelector(".work-trigger").setAttribute("aria-expanded", "false");
             });
             if (!wasOpen) {
               li.classList.add("is-open");
               btn.setAttribute("aria-expanded", "true");
-              li.querySelector(".proj-plus").textContent = "−";
               hideStage();
             }
           });
