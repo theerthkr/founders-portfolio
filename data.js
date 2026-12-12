@@ -117,9 +117,24 @@ window.FOUNDERS = [
         url: "https://github.com/Blackx16/contxt"
       },
       {
+        title: "IFP Short Films & Creative Work",
+        domain: "Film · Audio · Writing",
+        span: 5,
+        rowSpan: 2,
+        tone: "dark",
+        summary: "Collaborated with Madhav Trivedi on India Film Project (IFP) short film production—handling sound design, scriptwriting, and on-set shoots—alongside independent audio work, creative nonfiction, and Hindi poetry.",
+        creativeIndex: [
+          { label: "India Film Project", detail: "Sound design, scriptwriting & on-set shoots" },
+          { label: "Creative Writing", detail: "Hindi poetry & lyric memoir (Why I Couldn't Afford You)" },
+          { label: "Visual & Brand", detail: "Video editing, brand identity & campaign direction" }
+        ],
+        ambientImage: "assets/media/films2.webp",
+        url: "https://github.com/Blackx16"
+      },
+      {
         title: "EssentialMoments",
         domain: "On-Device ML · Semantic Search",
-        span: 5,
+        span: 7,
         tone: "light",
         techSpec: "SIGLIP TFLITE  →  C++ JNI BRIDGE  →  OBJECTBOX VECTOR ANN",
         summary: "Privacy-first offline Android gallery with semantic text-to-image search—led the ML inference pipeline using quantized SigLIP via TFLite, a C++ JNI bridge, pure-Kotlin SentencePiece tokenizer, and ObjectBox vector search.",
@@ -142,15 +157,6 @@ window.FOUNDERS = [
         techSpec: "EMBEDDED HARDWARE  →  INTERACTIVE SENSING  →  SSIP PROTOTYPE",
         summary: "Interdisciplinary SSIP innovation project at GSFC University co-building an interactive emotional-support robotic companion integrating embedded hardware and software intelligence.",
         ambientImage: "assets/media/esrt-alou.jpg",
-        url: "https://github.com/Blackx16"
-      },
-      {
-        title: "IFP Short Films & Creative Work",
-        domain: "Sound Design · Scriptwriting · Creative Direction",
-        span: 12,
-        tone: "dark",
-        summary: "Collaborated with Madhav Trivedi on India Film Project (IFP) short film production—contributing sound design, scriptwriting, and on-set shoots alongside independent audio work and creative writing.",
-        ambientImage: "assets/media/films2.webp",
         url: "https://github.com/Blackx16"
       }
     ],

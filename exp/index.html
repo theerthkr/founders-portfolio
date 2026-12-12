@@ -227,6 +227,7 @@
     .tile {
       position: relative;
       grid-column: span var(--span, 6);
+      grid-row: span var(--row-span, 1);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -567,6 +568,44 @@
       opacity: 1;
     }
 
+    /* Editorial Creative Credits list inside tall vertical creative tiles */
+    .tile-creative-list {
+      list-style: none;
+      margin: 6px 0 0;
+      padding: 16px 0 0;
+      border-top: 1px solid rgba(243, 239, 231, 0.18);
+      display: grid;
+      gap: 12px;
+    }
+
+    .tile-creative-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .tile-creative-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: rgba(243, 239, 231, 0.62);
+    }
+
+    .tile-creative-detail {
+      font-size: 14px;
+      line-height: 1.45;
+      color: rgba(243, 239, 231, 0.9);
+    }
+
+    .tile[data-row-span="2"] {
+      padding: 34px 32px;
+    }
+
+    .tile[data-row-span="2"] .tile-title {
+      font-size: clamp(34px, 3.2vw, 44px);
+    }
+
     /* ========================================================================
        Where They Worked — Full-Width Editorial Ledger with Company Logos
        ======================================================================== */
@@ -763,6 +802,7 @@
 
       .tile {
         grid-column: span 1;
+        grid-row: span 1;
       }
 
       .tile[data-tone="accent"],
@@ -858,7 +898,7 @@
     </main>
   </div>
 
-  <script src="../data.js?v=20261212c"></script>
+  <script src="../data.js?v=20261212d"></script>
   <script>
     (function () {
       const founders = window.FOUNDERS || [];
@@ -1063,6 +1103,7 @@
         projectsGridEl.innerHTML = f.projects
           .map((p) => {
             const span = p.span || 6;
+            const rowSpan = p.rowSpan || 1;
             const tone = p.tone || "light";
             const hasReel = Boolean(p.hoverVideo);
             const hasAmbient = Boolean(p.ambientImage);
@@ -1079,6 +1120,18 @@
             const specMarkup = hasSpec
               ? `<p class="tile-spec">${esc(p.techSpec)}</p>`
               : "";
+            const creativeMarkup = Array.isArray(p.creativeIndex) && p.creativeIndex.length
+              ? `<ul class="tile-creative-list">${p.creativeIndex
+                  .map(
+                    (c) => `
+                      <li class="tile-creative-item">
+                        <span class="tile-creative-label">${esc(c.label)}</span>
+                        <span class="tile-creative-detail">${esc(c.detail)}</span>
+                      </li>
+                    `
+                  )
+                  .join("")}</ul>`
+              : "";
             return `
               <a
                 class="tile"
@@ -1087,10 +1140,11 @@
                 rel="noopener noreferrer"
                 data-tone="${esc(tone)}"
                 data-span="${esc(span)}"
+                data-row-span="${esc(rowSpan)}"
                 data-has-reel="${hasReel}"
                 data-has-ambient="${hasAmbient}"
                 data-has-spec="${hasSpec}"
-                style="--span: ${Number(span)}"
+                style="--span: ${Number(span)}; --row-span: ${Number(rowSpan)}"
               >
                 <span class="tile-bg" aria-hidden="true"></span>
                 ${blueprintMarkup}
@@ -1107,6 +1161,7 @@
                 </div>
                 <div class="tile-foot">
                   <p class="tile-summary">${esc(p.summary)}</p>
+                  ${creativeMarkup}
                   ${specMarkup}
                 </div>
               </a>
