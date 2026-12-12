@@ -112,6 +112,7 @@ window.FOUNDERS = [
         domain: "AI Governance · Privacy-First MCP",
         span: 7,
         tone: "accent",
+        techSpec: "GEMMA-3 270M  →  WEBGPU / ONNX (97.6%)  →  AES-256-GCM  →  PYTHON MCP",
         summary: "Portable, privacy-first context layer for LLMs connecting Gmail, Calendar, and Notion via a SvelteKit Chrome extension and Python MCP server—classifying sensitive data locally with fine-tuned Gemma 3 270M (97.6% accuracy) and AES-256-GCM encryption.",
         url: "https://github.com/Blackx16/contxt"
       },
@@ -120,6 +121,7 @@ window.FOUNDERS = [
         domain: "On-Device ML · Semantic Search",
         span: 5,
         tone: "light",
+        techSpec: "SIGLIP TFLITE  →  C++ JNI BRIDGE  →  OBJECTBOX VECTOR ANN",
         summary: "Privacy-first offline Android gallery with semantic text-to-image search—led the ML inference pipeline using quantized SigLIP via TFLite, a C++ JNI bridge, pure-Kotlin SentencePiece tokenizer, and ObjectBox vector search.",
         url: "https://github.com/Blackx16"
       },
@@ -128,6 +130,7 @@ window.FOUNDERS = [
         domain: "Web3 · Credential Verification",
         span: 6,
         tone: "light",
+        techSpec: "CLIENT SHA-256  →  CERTIFYCHAIN.SOL (SEPOLIA)  →  LIVE QR VERIFY",
         summary: "Decentralized credential verification dApp built with a Solidity smart contract (CertifyChain.sol) on Ethereum Sepolia, client-side SHA-256 hashing, and live QR scanning to prevent vocational-certificate fraud.",
         url: "https://github.com/Blackx16/hexledger"
       },
@@ -136,16 +139,17 @@ window.FOUNDERS = [
         domain: "Robotics · Embedded Tech · SSIP",
         span: 6,
         tone: "light",
+        techSpec: "EMBEDDED HARDWARE  →  INTERACTIVE SENSING  →  SSIP PROTOTYPE",
         summary: "Interdisciplinary SSIP innovation project at GSFC University co-building an interactive emotional-support robotic companion integrating embedded hardware and software intelligence.",
         ambientImage: "assets/media/esrt-alou.jpg",
         url: "https://github.com/Blackx16"
       },
       {
-        title: "IFP & Independent Short Films",
-        domain: "Sound Design · Scriptwriting · Shoots",
+        title: "IFP Short Films & Creative Work",
+        domain: "Sound Design · Scriptwriting · Creative Direction",
         span: 12,
         tone: "dark",
-        summary: "Collaborated with Madhav Trivedi across three narrative short films—including two India Film Project (IFP) entries—contributing scriptwriting, on-set production, and sound design.",
+        summary: "Collaborated with Madhav Trivedi on India Film Project (IFP) short film production—contributing sound design, scriptwriting, and on-set shoots alongside independent audio work and creative writing.",
         ambientImage: "assets/media/films2.webp",
         url: "https://github.com/Blackx16"
       }

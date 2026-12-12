@@ -6,7 +6,7 @@
   <title>Madhav Trivedi · Chandraveer Singh Solanki · Theerth KR</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #e2ddd3;
@@ -504,6 +504,69 @@
       transition: color 1200ms cubic-bezier(0.37, 0, 0.63, 1);
     }
 
+    /* Subtle engineering blueprint grid & monospace pipeline readout for tech-heavy tiles */
+    .tile-blueprint {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0;
+      background-image:
+        linear-gradient(to right, rgba(24, 24, 23, 0.065) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(24, 24, 23, 0.065) 1px, transparent 1px);
+      background-size: 24px 24px;
+      transition: opacity 420ms var(--ease);
+    }
+
+    .tile[data-tone="accent"] .tile-blueprint {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+    }
+
+    .tile[data-has-spec="true"]:hover .tile-blueprint,
+    .tile[data-has-spec="true"]:focus-visible .tile-blueprint {
+      opacity: 1;
+    }
+
+    .tile-foot {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tile-spec {
+      margin: 0;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(24, 24, 23, 0.18);
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      opacity: 0.82;
+      transition: opacity 320ms var(--ease), color 1200ms cubic-bezier(0.37, 0, 0.63, 1), border-color 1200ms cubic-bezier(0.37, 0, 0.63, 1);
+    }
+
+    .tile[data-tone="accent"] .tile-spec {
+      border-top-color: rgba(255, 255, 255, 0.28);
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .tile.is-ambient-active .tile-spec,
+    .tile[data-has-ambient="true"]:hover .tile-spec,
+    .tile[data-has-ambient="true"]:focus-visible .tile-spec {
+      border-top-color: rgba(247, 244, 238, 0.28);
+      color: rgba(247, 244, 238, 0.9);
+    }
+
+    .tile:hover .tile-spec,
+    .tile:focus-visible .tile-spec {
+      opacity: 1;
+    }
+
     /* ========================================================================
        Where They Worked — Full-Width Editorial Ledger with Company Logos
        ======================================================================== */
@@ -795,7 +858,7 @@
     </main>
   </div>
 
-  <script src="../data.js?v=20261212b"></script>
+  <script src="../data.js?v=20261212c"></script>
   <script>
     (function () {
       const founders = window.FOUNDERS || [];
@@ -1003,11 +1066,18 @@
             const tone = p.tone || "light";
             const hasReel = Boolean(p.hoverVideo);
             const hasAmbient = Boolean(p.ambientImage);
+            const hasSpec = Boolean(p.techSpec);
+            const blueprintMarkup = hasSpec && !hasAmbient
+              ? `<div class="tile-blueprint" aria-hidden="true"></div>`
+              : "";
             const ambientMarkup = hasAmbient
               ? `<div class="tile-ambient" aria-hidden="true"><div class="tile-ambient-img" style="background-image:url('../${esc(p.ambientImage)}')"></div></div>`
               : "";
             const videoMarkup = hasReel
               ? `<div class="tile-video" aria-hidden="true"><video src="../${esc(p.hoverVideo)}" muted loop playsinline preload="metadata"></video></div>`
+              : "";
+            const specMarkup = hasSpec
+              ? `<p class="tile-spec">${esc(p.techSpec)}</p>`
               : "";
             return `
               <a
@@ -1019,9 +1089,11 @@
                 data-span="${esc(span)}"
                 data-has-reel="${hasReel}"
                 data-has-ambient="${hasAmbient}"
+                data-has-spec="${hasSpec}"
                 style="--span: ${Number(span)}"
               >
                 <span class="tile-bg" aria-hidden="true"></span>
+                ${blueprintMarkup}
                 ${ambientMarkup}
                 ${videoMarkup}
                 <div class="tile-top">
@@ -1033,7 +1105,10 @@
                     </span>
                   </h3>
                 </div>
-                <p class="tile-summary">${esc(p.summary)}</p>
+                <div class="tile-foot">
+                  <p class="tile-summary">${esc(p.summary)}</p>
+                  ${specMarkup}
+                </div>
               </a>
             `;
           })

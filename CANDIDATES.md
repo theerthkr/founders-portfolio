@@ -42,7 +42,7 @@ Founder display order: **Madhav Trivedi → Chandraveer Singh Solanki → Theert
   - EssentialMoments (on-device semantic search Android app — Jetpack Compose, Kotlin, C++ JNI bridge, quantized SigLIP via TFLite, ObjectBox vector DB, WorkManager)
   - The Hexagon Ledger (`hexledger` — Web3 credential verification dApp on Ethereum Sepolia, Solidity, React/Vite/Express, QR verification)
   - ESRT–ALOU (SSIP innovation project at GSFC University — SSIP only, not GUIITAR)
-  - IFP & Independent Short Films (sound design, scriptwriting, shoots — with Madhav)
+  - IFP Short Films & Creative Work (collaborated with Madhav on India Film Project short film production — sound design, scriptwriting, shoots — alongside independent audio & creative writing)
 - **Excluded:** Do not include IBM SkillsBuild, YHills, AMD Hackathon, leadership clubs, certifications, or other resume projects.
 
 ---
