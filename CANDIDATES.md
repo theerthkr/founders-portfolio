@@ -27,18 +27,23 @@ Founder display order: **Madhav Trivedi → Chandraveer Singh Solanki → Theert
 ## 2. Chandraveer Singh Solanki
 - **GitHub:** `https://github.com/Blackx16`
 - **Portrait:** `https://avatars.githubusercontent.com/u/93984651?v=4`
+- **Education:** Bachelor of Computer Applications (BCA), GSFC University, Vadodara (Graduated May 2026).
 - **Work Experience:**
-  - **Vexma Technologies** *(Vadodara, India)* — Software & Backend Solutions (web, mobile-connected backend, CRM & billing software).
-  - **GUIITAR Council** *(Vadodara, India · 1 Year)* — Technical Associate; automated internal workflows, reporting pipelines, and technical operations.
-  - **IBM SkillsBuild · CSRBOX** — Data Analytics Intern (Python).
-- **Projects & Highlights:**
-  - Email-to-Alert Distributed Platform (`email-to-telegram-architecture`)
-  - Contxt (`contxt` — privacy-first AI context layer & MCP server)
-  - Shigra Khata (`shigra-khata` — GST billing & CRM SaaS, co-developed with Theerth)
-  - KS Legal Diagnostic Workstation (`kslegal-seo-report`)
-  - HexLedger (`hexledger` — blockchain credential verification)
-  - IFP & Independent Short Films (sound design, scriptwriting, shoots — with Madhav)
+  - **EmailAgg** *(2026 – Present)* — Founder & Solo Developer (`github.com/Blackx16/emailagg`); commercial Telegram-based email aggregation SaaS (Outlook, Gmail, IMAP → real-time Telegram alerts; FastAPI, Celery, Redis, PostgreSQL, aiogram, Next.js, Azure VPS, OAuth 2.0, Fernet encryption, Razorpay, Microsoft Graph webhooks).
+  - **GUIITAR Council** *(Oct 2024 – May 2026 · Vadodara, India)* — Technical Associate (Operations & Automation); automated workflows using Python and Google Apps Script saving incubated startups 15+ hours/week, plus data validation, spreadsheet automation, folder audits, and official communications.
+  - **Tech Solutions Mobile** *(Dec 2025 – Jan 2026 · Remote)* — Software Intern; migrated a legacy mobile GST billing tool into a multi-tenant web platform using local-first IndexedDB (<5s offline invoicing) syncing to a Golang REST API with immutable CGST/SGST/IGST tax snapshots.
+  - **RC Centric Cafe** *(Jun 2025 – Dec 2025)* — Social Media Management Intern (6 months); built the cafe's social media presence from scratch, coordinated local influencers and videographers, edited videos, ran Meta Ads, and grew Google Maps visibility.
+  - **Vexma Technologies** *(Dec 2024 – Jan 2025 · Vadodara, India)* — Production & Additive Manufacturing Intern; end-to-end 3D CAD modeling, slicing, and production (SolidWorks, Materialise Magics) and operated industrial 3D printers (ZRapid iSLM280 Metal DMLS, iSLA 660).
+  - **Independent Marketing & Branding Agency** *(2026 – Present)* — Co-founder; first client engagement with HERA Family Salon, Indore covering branding, colour palette, and logo design.
+- **Awards & Honors:**
+  - **Smart India Hackathon 2025** — 1st Prize, Team Hexagon Ledger *(do not explicitly say "university level")*.
+- **Projects:**
+  - Contxt (`contxt` — private context layer for AI, SvelteKit, Chrome MV3, fine-tuned Gemma 3 270M via WebGPU/ONNX, Python MCP server, AES-256-GCM)
+  - EssentialMoments (on-device semantic search Android app — Jetpack Compose, Kotlin, C++ JNI bridge, quantized SigLIP via TFLite, ObjectBox vector DB, WorkManager)
+  - The Hexagon Ledger (`hexledger` — Web3 credential verification dApp on Ethereum Sepolia, Solidity, React/Vite/Express, QR verification)
   - ESRT–ALOU (SSIP innovation project at GSFC University — SSIP only, not GUIITAR)
+  - IFP & Independent Short Films (sound design, scriptwriting, shoots — with Madhav)
+- **Excluded:** Do not include IBM SkillsBuild, YHills, AMD Hackathon, leadership clubs, certifications, or other resume projects.
 
 ---
 

@@ -100,93 +100,107 @@ window.FOUNDERS = [
     theme: "crimson",
     name: "Chandraveer Singh Solanki",
     shortName: "Chandraveer Singh Solanki",
-    role: "Distributed Systems, Enterprise Automation & AI Infrastructure",
-    bio: "Architects scalable backend notification pipelines, privacy-first AI governance layers, and commercial billing systems—alongside collaborative work in film sound design and scriptwriting.",
+    role: "Full-Stack Systems, On-Device ML & Workflow Automation",
+    bio: "Builds privacy-first, offline-capable software across Python, Golang, and Android/Kotlin—combining SaaS engineering, on-device AI, and workflow automation with collaborative work in film sound design and scriptwriting.",
     avatar: "https://avatars.githubusercontent.com/u/93984651?v=4",
     initials: "CS",
     linkLabel: "github.com/Blackx16",
     linkUrl: "https://github.com/Blackx16",
     projects: [
       {
-        title: "Email-to-Alert Distributed Platform",
-        domain: "Enterprise Automation · FastAPI & Redis",
-        span: 7,
-        tone: "accent",
-        summary: "Production-grade email aggregation and real-time executive alert pipeline unifying Gmail API, Microsoft Graph, and IMAP with OAuth2 security, Celery queues, and PostgreSQL.",
-        url: "https://github.com/Blackx16/email-to-telegram-architecture"
-      },
-      {
         title: "Contxt",
         domain: "AI Governance · Privacy-First MCP",
-        span: 5,
-        tone: "light",
-        summary: "Portable AI context layer classifying sensitive corporate data locally via fine-tuned Gemma 3 and WebGPU—enabling safe enterprise AI adoption without exposing private records.",
+        span: 7,
+        tone: "accent",
+        summary: "Portable, privacy-first context layer for LLMs connecting Gmail, Calendar, and Notion via a SvelteKit Chrome extension and Python MCP server—classifying sensitive data locally with fine-tuned Gemma 3 270M (97.6% accuracy) and AES-256-GCM encryption.",
         url: "https://github.com/Blackx16/contxt"
       },
       {
-        title: "Shigra Khata",
-        domain: "FinTech · GST Billing & CRM",
-        span: 4,
+        title: "EssentialMoments",
+        domain: "On-Device ML · Semantic Search",
+        span: 5,
         tone: "light",
-        summary: "Co-developed commercial GST billing and CRM interfaces streamlining invoicing, customer record tracking, and tax-ready financial reporting.",
-        url: "https://github.com/Blackx16/shigra-khata"
+        summary: "Privacy-first offline Android gallery with semantic text-to-image search—led the ML inference pipeline using quantized SigLIP via TFLite, a C++ JNI bridge, pure-Kotlin SentencePiece tokenizer, and ObjectBox vector search.",
+        url: "https://github.com/Blackx16"
       },
       {
-        title: "KS Legal Diagnostic Workstation",
-        domain: "Enterprise Strategy · SEO & GEO",
-        span: 4,
+        title: "The Hexagon Ledger",
+        domain: "Web3 · Credential Verification",
+        span: 6,
         tone: "light",
-        summary: "Interactive executive audit platform built for KS Legal & Associates covering technical triage, Schema.org structure, and AI-search (GEO) intelligence.",
-        url: "https://github.com/Blackx16/kslegal-seo-report"
-      },
-      {
-        title: "HexLedger",
-        domain: "Compliance · Blockchain Verification",
-        span: 4,
-        tone: "light",
-        summary: "Decentralized credentialing and certificate verification system on Ethereum issuing QR-verifiable records for fast HR, vendor, and compliance audits.",
+        summary: "Decentralized credential verification dApp built with a Solidity smart contract (CertifyChain.sol) on Ethereum Sepolia, client-side SHA-256 hashing, and live QR scanning to prevent vocational-certificate fraud.",
         url: "https://github.com/Blackx16/hexledger"
+      },
+      {
+        title: "ESRT–ALOU",
+        domain: "Robotics · Embedded Tech · SSIP",
+        span: 6,
+        tone: "light",
+        summary: "Interdisciplinary SSIP innovation project at GSFC University co-building an interactive emotional-support robotic companion integrating embedded hardware and software intelligence.",
+        ambientImage: "assets/media/esrt-alou.jpg",
+        url: "https://github.com/Blackx16"
       },
       {
         title: "IFP & Independent Short Films",
         domain: "Sound Design · Scriptwriting · Shoots",
         span: 12,
         tone: "dark",
-        summary: "Collaborated with Madhav Trivedi across three narrative short films (including two India Film Project entries), contributing scriptwriting, on-set production, and sound design.",
+        summary: "Collaborated with Madhav Trivedi across three narrative short films—including two India Film Project (IFP) entries—contributing scriptwriting, on-set production, and sound design.",
         ambientImage: "assets/media/films2.webp",
         url: "https://github.com/Blackx16"
       }
     ],
     experience: [
       {
-        company: "Vexma Technologies",
-        logo: "assets/logos/vexma.png",
-        role: "Software & Backend Solutions Developer",
-        meta: "Vadodara, India",
-        summary: "Built commercial web, mobile-connected backend, and CRM/billing software tailored to enterprise client operations."
+        company: "EmailAgg",
+        monogram: "EA",
+        role: "Founder & Solo Developer",
+        meta: "2026 – Present",
+        summary: "Building and operating a commercial Telegram-based email aggregation SaaS (public beta) unifying Outlook, Gmail, and IMAP inboxes with FastAPI, Celery, Redis, PostgreSQL, OAuth 2.0, Fernet encryption, Microsoft Graph webhooks, and Razorpay."
       },
       {
         company: "GUIITAR Council",
         monogram: "GC",
-        role: "Technical Associate",
-        meta: "1 Year · Vadodara",
-        summary: "Automated internal institutional workflows, reporting pipelines, and technical operations over a one-year tenure."
+        role: "Technical Associate (Operations & Automation)",
+        meta: "Oct 2024 – May 2026 · Vadodara",
+        summary: "Automated incubator workflows with Python and Google Apps Script, cutting manual data entry and file overhead for startups by 15+ hours weekly alongside data validation, spreadsheet automation, and operational audits."
       },
       {
-        company: "IBM SkillsBuild · CSRBOX",
-        logo: "assets/logos/ibm.svg",
-        role: "Data Analytics Intern",
-        meta: "Data Analytics",
-        summary: "Delivered Python-based data analysis and structured reporting workflows focused on commercial decision support."
+        company: "Tech Solutions Mobile",
+        monogram: "TS",
+        role: "Software Intern",
+        meta: "Dec 2025 – Jan 2026 · Remote",
+        summary: "Migrated a legacy mobile GST billing tool into a multi-tenant web platform using local-first IndexedDB (<5s offline invoice generation) syncing to a Golang REST API with immutable CGST/SGST/IGST tax snapshots."
+      },
+      {
+        company: "RC Centric Cafe",
+        monogram: "RC",
+        role: "Social Media Management Intern",
+        meta: "Jun 2025 – Dec 2025",
+        summary: "Built the cafe's social media presence from scratch—partnering with local influencers and food bloggers, editing video content, running Meta Ads campaigns, and growing local Google Maps visibility."
+      },
+      {
+        company: "Vexma Technologies",
+        logo: "assets/logos/vexma.png",
+        role: "Production & Additive Manufacturing Intern",
+        meta: "Dec 2024 – Jan 2025 · Vadodara",
+        summary: "Managed end-to-end additive manufacturing workflows with SolidWorks and Materialise Magics, operating industrial ZRapid iSLM280 (Metal DMLS) and iSLA 660 3D printers under strict quality tolerances."
+      },
+      {
+        company: "Independent Marketing & Branding Agency",
+        monogram: "MB",
+        role: "Co-founder",
+        meta: "2026 – Present",
+        summary: "Co-running a marketing and branding studio; delivered brand identity, colour palette, and logo design for launch client HERA Family Salon, Indore."
       }
     ],
     awards: [
       {
-        label: "Innovation Grant",
-        title: "SSIP Prototype Backing",
-        distinction: "ESRT–ALOU",
-        issuer: "GSFC University",
-        note: "Selected under the Student Startup and Innovation Policy (SSIP) for co-building an interactive robotic companion."
+        label: "Hackathon Winner",
+        title: "Smart India Hackathon 2025",
+        distinction: "1st Prize · Team Hexagon Ledger",
+        issuer: "SIH 2025",
+        note: "Awarded 1st Prize for prototyping The Hexagon Ledger, a decentralized credential verification platform combating vocational-certificate fraud."
       }
     ]
   },
