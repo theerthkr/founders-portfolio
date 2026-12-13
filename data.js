@@ -34,7 +34,6 @@ window.FOUNDERS = [
         tone: "dark",
         summary: "Directed three narrative short films—including two India Film Project (IFP) entries—leading screenwriting, direction, shoots, and visual storytelling.",
         hoverVideo: "assets/media/madhav-shortfilms-reel.mp4",
-        ambientImage: "assets/media/shortfilms-still.webp",
         url: "https://mahimator.netlify.app"
       },
       {

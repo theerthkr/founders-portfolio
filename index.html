@@ -4,44 +4,1276 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Madhav Trivedi · Chandraveer Singh Solanki · Theerth KR</title>
-  <meta name="description" content="Founders portfolio for Madhav Trivedi, Chandraveer Singh Solanki, and Theerth KR." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #e2ddd3;
+      --tile: #ece8df;
+      --tile-dark: #191817;
+      --ink: #181817;
+      --ink-muted: #55524b;
+      --rule: rgba(24, 24, 23, 0.16);
+
+      /* Founder poppy spot colors (high saturation, controlled luminance) */
+      --accent: #df1f26;
+      --accent-ink: #ffffff;
+
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --dur: 280ms;
+    }
+
+    body[data-theme="cobalt"] { --accent: #df1f26; }   /* Madhav — Poppy Crimson-Red */
+    body[data-theme="crimson"] { --accent: #1b44c8; }  /* Chandraveer — Ultramarine */
+    body[data-theme="emerald"] { --accent: #067a52; }  /* Theerth — Viridian */
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    ::selection { background: var(--accent); color: var(--accent-ink); }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-color: var(--ink) var(--bg);
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 56px) 96px;
+    }
+
+    /* ========================================================================
+       Top Header — Single Quiet Line, Instant 3-Founder Switch
+       ======================================================================== */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px 24px;
+      padding: 26px 0 20px;
+      border-bottom: 1px solid var(--rule);
+      flex-wrap: wrap;
+    }
+
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px 32px;
+      flex-wrap: wrap;
+    }
+
+    .tab {
+      appearance: none;
+      background: none;
+      border: 0;
+      padding: 6px 0;
+      cursor: pointer;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      position: relative;
+      transition: color 200ms var(--ease);
+    }
+
+    .tab:hover { color: var(--ink); }
+
+    .tab[aria-selected="true"] {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .tab[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: background-color var(--dur) var(--ease);
+    }
+
+    .tab:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    .top-link {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1.5px solid var(--accent);
+      padding-bottom: 2px;
+      transition: color 180ms var(--ease), border-color var(--dur) var(--ease);
+    }
+
+    .top-link:hover { color: var(--accent); }
+
+    /* ========================================================================
+       #about First-Viewport Spread
+       ======================================================================== */
+    .about-spread {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(240px, 320px);
+      gap: clamp(32px, 5vw, 72px);
+      padding: clamp(36px, 5.5vh, 64px) 0 clamp(48px, 6.5vh, 72px);
+      align-items: start;
+    }
+
+    .about-left {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .statement {
+      margin: 0;
+      font-size: clamp(30px, 3.6vw, 50px);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      max-width: 21ch;
+    }
+
+    .statement em {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.12em;
+      letter-spacing: -0.01em;
+    }
+
+    .statement .hl {
+      color: var(--accent);
+      transition: color var(--dur) var(--ease);
+    }
+
+    .about-bio {
+      margin: 0;
+      font-size: 16.5px;
+      line-height: 1.62;
+      color: var(--ink-muted);
+      max-width: 50ch;
+    }
+
+    .portrait-wrap {
+      width: 100%;
+      aspect-ratio: 3 / 3.65;
+      overflow: hidden;
+      background: #cfc9bc;
+      position: relative;
+    }
+
+    .portrait-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: transform 500ms var(--ease);
+    }
+
+    .portrait-wrap:hover img {
+      transform: scale(1.025);
+    }
+
+    .portrait-fallback {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 72px;
+      color: var(--ink);
+    }
+
+    /* ========================================================================
+       Non-Uniform Editorial Projects Grid (12-Column Asymmetric Bento)
+       ======================================================================== */
+    .block + .block {
+      margin-top: 72px;
+    }
+
+    .block-label {
+      margin: 0 0 18px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .bento-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .tile {
+      position: relative;
+      grid-column: span var(--span, 6);
+      grid-row: span var(--row-span, 1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 28px 30px;
+      color: var(--ink);
+      text-decoration: none;
+      min-height: 220px;
+      overflow: hidden;
+    }
+
+    .tile-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: var(--tile);
+      border: 1px solid var(--rule);
+      pointer-events: none;
+      transition:
+        border-color 240ms var(--ease),
+        background-color var(--dur) var(--ease);
+    }
+
+    .tile:hover .tile-bg {
+      border-color: var(--accent);
+    }
+
+    .tile:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* Slow ambient idle background image layer */
+    .tile-ambient {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      overflow: hidden;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 1800ms cubic-bezier(0.37, 0, 0.63, 1);
+    }
+
+    .tile-ambient-img {
+      position: absolute;
+      inset: -4%;
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.05);
+      transition: transform 5200ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .tile-ambient::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(17, 17, 16, 0.56) 0%,
+        rgba(17, 17, 16, 0.72) 100%
+      );
+    }
+
+    .tile.is-ambient-active .tile-ambient {
+      opacity: 1;
+    }
+
+    .tile.is-ambient-active .tile-ambient-img {
+      transform: scale(1);
+    }
+
+    /* Also show the background image smoothly on hover/focus for tiles with ambientImage */
+    .tile[data-has-ambient="true"]:hover .tile-ambient,
+    .tile[data-has-ambient="true"]:focus-visible .tile-ambient {
+      opacity: 1;
+      transition-duration: 500ms;
+    }
+
+    .tile[data-has-ambient="true"]:hover .tile-ambient-img,
+    .tile[data-has-ambient="true"]:focus-visible .tile-ambient-img {
+      transform: scale(1);
+    }
+
+    /* In-container video background layer (plays on hover AND during automatic idle cycle) */
+    .tile-video {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      overflow: hidden;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 1800ms cubic-bezier(0.37, 0, 0.63, 1);
+    }
+
+    .tile-video video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .tile-video::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(16, 16, 15, 0.42) 0%,
+        rgba(16, 16, 15, 0.62) 100%
+      );
+    }
+
+    .tile.is-ambient-active .tile-video {
+      opacity: 1;
+    }
+
+    .tile.is-video-playing .tile-video {
+      opacity: 1;
+      transition-duration: 550ms;
+    }
+
+    /* Keep text crisp white whenever a tile's ambient image or hover video is visible */
+    .tile.is-ambient-active .tile-title,
+    .tile[data-has-ambient="true"]:hover .tile-title,
+    .tile[data-has-ambient="true"]:focus-visible .tile-title,
+    .tile.is-video-playing .tile-title {
+      color: #f7f4ee;
+    }
+
+    .tile.is-ambient-active .tile-domain,
+    .tile[data-has-ambient="true"]:hover .tile-domain,
+    .tile[data-has-ambient="true"]:focus-visible .tile-domain,
+    .tile.is-video-playing .tile-domain {
+      color: rgba(247, 244, 238, 0.84);
+    }
+
+    .tile.is-ambient-active .tile-summary,
+    .tile[data-has-ambient="true"]:hover .tile-summary,
+    .tile[data-has-ambient="true"]:focus-visible .tile-summary,
+    .tile.is-video-playing .tile-summary {
+      color: rgba(247, 244, 238, 0.92);
+    }
+
+    .tile-top,
+    .tile-summary {
+      position: relative;
+      z-index: 10;
+    }
+
+    .tile-top {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Flagship poppy saturated pigment tile */
+    .tile[data-tone="accent"] {
+      color: var(--accent-ink);
+      min-height: 260px;
+    }
+
+    .tile[data-tone="accent"] .tile-bg {
+      background: var(--accent);
+      border-color: transparent;
+    }
+
+    .tile[data-tone="accent"] .tile-domain {
+      color: rgba(255, 255, 255, 0.84);
+    }
+
+    .tile[data-tone="accent"] .tile-summary {
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .tile[data-tone="accent"]:hover .tile-bg {
+      border-color: var(--ink);
+    }
+
+    /* Editorial dark contrast tile */
+    .tile[data-tone="dark"] {
+      color: #f3efe7;
+    }
+
+    .tile[data-tone="dark"] .tile-bg {
+      background: var(--tile-dark);
+      border-color: var(--tile-dark);
+    }
+
+    .tile[data-tone="dark"] .tile-domain {
+      color: rgba(243, 239, 231, 0.72);
+    }
+
+    .tile[data-tone="dark"] .tile-summary {
+      color: rgba(243, 239, 231, 0.86);
+    }
+
+    .tile[data-span="12"] {
+      min-height: 185px;
+    }
+
+    .tile[data-has-reel="true"] {
+      min-height: 250px;
+      padding: 34px 36px;
+    }
+
+    .tile[data-has-reel="true"] .tile-title {
+      font-size: clamp(36px, 3.6vw, 50px);
+    }
+
+    .tile-domain {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      transition: color 1200ms cubic-bezier(0.37, 0, 0.63, 1);
+    }
+
+    .tile-title {
+      margin: 0;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(28px, 2.7vw, 38px);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      transition: color 1200ms cubic-bezier(0.37, 0, 0.63, 1);
+    }
+
+    /* designisfunny.co-style upright-to-italic kinetic text roll on hover */
+    .title-roll {
+      display: inline-grid;
+      overflow: hidden;
+      vertical-align: top;
+      padding-bottom: 0.06em;
+    }
+
+    .title-face {
+      grid-area: 1 / 1;
+      display: block;
+      transition:
+        transform 420ms var(--ease),
+        opacity 320ms var(--ease);
+      will-change: transform;
+    }
+
+    .title-face--rest {
+      transform: translateY(0%);
+      opacity: 1;
+    }
+
+    .title-face--hover {
+      font-style: italic;
+      transform: translateY(108%);
+      opacity: 0;
+    }
+
+    .tile:hover .title-face--rest,
+    .tile:focus-visible .title-face--rest {
+      transform: translateY(-108%);
+      opacity: 0;
+    }
+
+    .tile:hover .title-face--hover,
+    .tile:focus-visible .title-face--hover {
+      transform: translateY(0%);
+      opacity: 1;
+    }
+
+    .tile[data-tone="accent"] .tile-title {
+      font-size: clamp(34px, 3.4vw, 46px);
+    }
+
+    .tile-summary {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+      max-width: 58ch;
+      transition: color 1200ms cubic-bezier(0.37, 0, 0.63, 1);
+    }
+
+    /* Subtle engineering blueprint grid & monospace pipeline readout for tech-heavy tiles */
+    .tile-blueprint {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0;
+      background-image:
+        linear-gradient(to right, rgba(24, 24, 23, 0.065) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(24, 24, 23, 0.065) 1px, transparent 1px);
+      background-size: 24px 24px;
+      transition: opacity 420ms var(--ease);
+    }
+
+    .tile[data-tone="accent"] .tile-blueprint {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+    }
+
+    .tile[data-has-spec="true"]:hover .tile-blueprint,
+    .tile[data-has-spec="true"]:focus-visible .tile-blueprint {
+      opacity: 1;
+    }
+
+    .tile-foot {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tile-spec {
+      margin: 0;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(24, 24, 23, 0.18);
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      opacity: 0.82;
+      transition: opacity 320ms var(--ease), color 1200ms cubic-bezier(0.37, 0, 0.63, 1), border-color 1200ms cubic-bezier(0.37, 0, 0.63, 1);
+    }
+
+    .tile[data-tone="accent"] .tile-spec {
+      border-top-color: rgba(255, 255, 255, 0.28);
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .tile.is-ambient-active .tile-spec,
+    .tile[data-has-ambient="true"]:hover .tile-spec,
+    .tile[data-has-ambient="true"]:focus-visible .tile-spec {
+      border-top-color: rgba(247, 244, 238, 0.28);
+      color: rgba(247, 244, 238, 0.9);
+    }
+
+    .tile:hover .tile-spec,
+    .tile:focus-visible .tile-spec {
+      opacity: 1;
+    }
+
+    /* Editorial Creative Credits list inside tall vertical creative tiles */
+    .tile-creative-list {
+      list-style: none;
+      margin: 6px 0 0;
+      padding: 16px 0 0;
+      border-top: 1px solid rgba(243, 239, 231, 0.18);
+      display: grid;
+      gap: 12px;
+    }
+
+    .tile-creative-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .tile-creative-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: rgba(243, 239, 231, 0.62);
+    }
+
+    .tile-creative-detail {
+      font-size: 14px;
+      line-height: 1.45;
+      color: rgba(243, 239, 231, 0.9);
+    }
+
+    .tile[data-row-span="2"] {
+      padding: 34px 32px;
+    }
+
+    .tile[data-row-span="2"] .tile-title {
+      font-size: clamp(34px, 3.2vw, 44px);
+    }
+
+    /* ========================================================================
+       Where They Worked — Full-Width Editorial Ledger with Company Logos
+       ======================================================================== */
+    .exp-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--rule);
+    }
+
+    .exp-row {
+      display: grid;
+      grid-template-columns: 48px minmax(220px, 290px) 1fr;
+      gap: 12px 28px;
+      align-items: start;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .exp-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      background: #faf8f4;
+      border: 1px solid var(--rule);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      padding: 7px;
+    }
+
+    .exp-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .exp-logo--mono {
+      background: var(--tile);
+      padding: 0;
+    }
+
+    .exp-monogram {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-style: italic;
+      font-size: 22px;
+      line-height: 1;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .exp-identity {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .exp-company {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .exp-role {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.35;
+    }
+
+    .exp-meta {
+      margin-top: 2px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      transition: color var(--dur) var(--ease);
+    }
+
+    .exp-summary {
+      margin: 2px 0 0;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+      max-width: 60ch;
+    }
+
+    /* ========================================================================
+       Awards & Recognition — Editorial Citation Plaque (Distinct from Experience)
+       ======================================================================== */
+    .awards-block[hidden] {
+      display: none;
+    }
+
+    .awards-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .award-plaque {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px 32px;
+      align-items: center;
+      padding: 30px 34px;
+      background: var(--tile);
+      border: 1px solid var(--rule);
+      border-left: 4px solid var(--accent);
+      transition: border-color var(--dur) var(--ease);
+    }
+
+    .award-kicker {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      transition: color var(--dur) var(--ease);
+    }
+
+    .award-kicker-sep {
+      opacity: 0.45;
+    }
+
+    .award-kicker-issuer {
+      color: var(--ink-muted);
+    }
+
+    .award-citation {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 2.6vw, 34px);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      max-width: 34ch;
+    }
+
+    .award-citation em {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.14em;
+    }
+
+    .award-citation .hl {
+      color: var(--accent);
+      transition: color var(--dur) var(--ease);
+    }
+
+    .award-note {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.58;
+      color: var(--ink-muted);
+      max-width: 60ch;
+    }
+
+    .award-emblem {
+      width: 56px;
+      height: 56px;
+      color: var(--accent);
+      opacity: 0.85;
+      flex-shrink: 0;
+      transition: color var(--dur) var(--ease);
+    }
+
+    /* Subtle switch transition */
+    .is-switching {
+      animation: fadeUp 280ms var(--ease);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0.25; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .bento-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .tile {
+        grid-column: span 1;
+        grid-row: span 1;
+      }
+
+      .tile[data-tone="accent"],
+      .tile[data-span="12"] {
+        grid-column: span 2;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .about-spread {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .portrait-wrap {
+        max-width: 250px;
+      }
+
+      .exp-row {
+        grid-template-columns: 44px 1fr;
+        gap: 8px 18px;
+      }
+
+      .exp-logo {
+        width: 44px;
+        height: 44px;
+      }
+
+      .exp-summary {
+        grid-column: 2;
+      }
+
+      .award-plaque {
+        grid-template-columns: 1fr;
+        padding: 24px 22px;
+      }
+
+      .award-emblem {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .tabs {
+        gap: 6px 20px;
+      }
+
+      .bento-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tile,
+      .tile[data-tone="accent"],
+      .tile[data-span="12"] {
+        grid-column: span 1;
+        min-height: 0;
+        padding: 24px 22px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
 </head>
 <body data-theme="cobalt">
-  <header class="monolith-band">
-    <div class="wrap">
-      <nav class="founder-nav" role="tablist" aria-label="Founders" id="founder-tabs">
-        <!-- Populated by app.js -->
-      </nav>
+  <div class="shell">
+    <header class="topbar">
+      <nav class="tabs" role="tablist" aria-label="Founders" id="founder-tabs"></nav>
+      <a class="top-link" id="top-link" href="#" target="_blank" rel="noopener noreferrer"></a>
+    </header>
 
-      <div class="founder-intro" id="founder-intro" aria-live="polite">
-        <!-- Populated by app.js -->
-      </div>
-    </div>
-  </header>
+    <main id="founder-panel" role="tabpanel" aria-live="polite">
+      <section class="about-spread" id="about-spread"></section>
 
-  <main class="sheet" id="founder-panel" role="tabpanel">
-    <div class="wrap">
-      <section class="sheet-section" aria-labelledby="projects-heading">
-        <h2 class="section-heading" id="projects-heading">Projects</h2>
-        <ol class="entry-list" id="projects-list">
-          <!-- Populated by app.js -->
-        </ol>
+      <section class="block" aria-labelledby="projects-label">
+        <h2 class="block-label" id="projects-label">Projects</h2>
+        <div class="bento-grid" id="projects-grid"></div>
       </section>
 
-      <section class="sheet-section" aria-labelledby="experience-heading">
-        <h2 class="section-heading" id="experience-heading">Work Experience</h2>
-        <ol class="entry-list" id="experience-list">
-          <!-- Populated by app.js -->
-        </ol>
+      <section class="block awards-block" id="awards-block" aria-labelledby="awards-label" hidden>
+        <h2 class="block-label" id="awards-label">Recognition &amp; Honors</h2>
+        <div class="awards-list" id="awards-list"></div>
       </section>
-    </div>
-  </main>
 
-  <script src="data.js?v=20261212d"></script>
-  <script src="app.js"></script>
+      <section class="block" aria-labelledby="exp-label">
+        <h2 class="block-label" id="exp-label">Where They Worked</h2>
+        <ol class="exp-list" id="exp-list"></ol>
+      </section>
+    </main>
+  </div>
+
+  <script src="data.js?v=20261214a"></script>
+  <script>
+    (function () {
+      const founders = window.FOUNDERS || [];
+      const tabsEl = document.getElementById("founder-tabs");
+      const topLinkEl = document.getElementById("top-link");
+      const panelEl = document.getElementById("founder-panel");
+      const aboutEl = document.getElementById("about-spread");
+      const projectsGridEl = document.getElementById("projects-grid");
+      const expEl = document.getElementById("exp-list");
+      const awardsBlockEl = document.getElementById("awards-block");
+      const awardsEl = document.getElementById("awards-list");
+
+      const STATEMENTS = {
+        madhav: '<em>Madhav Trivedi</em> works across enterprise automation, applied AI, and visual storytelling. Currently @ <span class="hl">Grant Thornton</span>.',
+        chandraveer: '<em>Chandraveer Singh Solanki</em> builds privacy-first AI systems, full-stack automation, and on-device ML. Founder @ <span class="hl">EmailAgg</span> and formerly <em>GUIITAR Council</em>.',
+        theerth: '<em>Theerth KR</em> builds privacy-first on-device AI, mobile apps, and commercial billing systems. Previously @ <span class="hl">Vexma Technologies</span> and <em>Shigra Khata</em>.'
+      };
+
+      let activeIndex = 0;
+      let tabButtons = [];
+      let ambientTimer = null;
+      let ambientFadeTimer = null;
+      let ambientCursor = 0;
+      let gridInteracting = false;
+      let videoPlaying = false;
+
+      const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function clearAmbientCycle() {
+        if (ambientTimer) {
+          clearTimeout(ambientTimer);
+          ambientTimer = null;
+        }
+        if (ambientFadeTimer) {
+          clearTimeout(ambientFadeTimer);
+          ambientFadeTimer = null;
+        }
+        projectsGridEl.querySelectorAll(".tile.is-ambient-active").forEach((el) => {
+          el.classList.remove("is-ambient-active");
+          if (!el.classList.contains("is-video-playing")) {
+            const vid = el.querySelector(".tile-video video");
+            if (vid) vid.pause();
+          }
+        });
+      }
+
+      function scheduleAmbientCycle(initialDelay) {
+        clearAmbientCycle();
+        if (prefersReducedMotion || gridInteracting || videoPlaying) return;
+
+        const eligible = Array.from(
+          projectsGridEl.querySelectorAll('.tile[data-has-ambient="true"], .tile[data-has-reel="true"]')
+        );
+        if (!eligible.length) return;
+
+        ambientTimer = setTimeout(() => {
+          if (gridInteracting || videoPlaying) return;
+          const tile = eligible[ambientCursor % eligible.length];
+          ambientCursor = (ambientCursor + 1) % eligible.length;
+          tile.classList.add("is-ambient-active");
+
+          const vid = tile.querySelector(".tile-video video");
+          if (vid) {
+            vid.muted = true;
+            vid.play().catch(() => {});
+          }
+
+          // Slow fade in (1.8s) + calm hold (3.0s) = 4.8s, then slow fade out (1.8s) + 0.9s breath
+          ambientFadeTimer = setTimeout(() => {
+            tile.classList.remove("is-ambient-active");
+            if (vid && !tile.classList.contains("is-video-playing")) {
+              setTimeout(() => {
+                if (!tile.classList.contains("is-ambient-active") && !tile.classList.contains("is-video-playing")) {
+                  vid.pause();
+                }
+              }, 1850);
+            }
+            if (!gridInteracting && !videoPlaying) {
+              scheduleAmbientCycle(2700);
+            }
+          }, 4800);
+        }, initialDelay);
+      }
+
+      function stopAllTileVideos() {
+        videoPlaying = false;
+        projectsGridEl.querySelectorAll(".tile.is-video-playing").forEach((tile) => {
+          tile.classList.remove("is-video-playing");
+          const vid = tile.querySelector(".tile-video video");
+          if (vid) vid.pause();
+        });
+      }
+
+      function bindProjectInteractions() {
+        stopAllTileVideos();
+        clearAmbientCycle();
+        gridInteracting = false;
+        ambientCursor = 0;
+
+        const onGridEnter = () => {
+          gridInteracting = true;
+          clearAmbientCycle();
+        };
+        const onGridLeave = () => {
+          gridInteracting = false;
+          stopAllTileVideos();
+          scheduleAmbientCycle(1600);
+        };
+
+        projectsGridEl.onpointerenter = onGridEnter;
+        projectsGridEl.onpointerleave = onGridLeave;
+        projectsGridEl.onfocusin = onGridEnter;
+        projectsGridEl.onfocusout = (e) => {
+          if (!projectsGridEl.contains(e.relatedTarget)) {
+            gridInteracting = false;
+            stopAllTileVideos();
+            scheduleAmbientCycle(1600);
+          }
+        };
+
+        const reelTiles = projectsGridEl.querySelectorAll('.tile[data-has-reel="true"]');
+        reelTiles.forEach((tile) => {
+          const vid = tile.querySelector(".tile-video video");
+          if (!vid) return;
+
+          const startVideo = () => {
+            gridInteracting = true;
+            clearAmbientCycle();
+            videoPlaying = true;
+            vid.muted = true;
+            tile.classList.add("is-video-playing");
+            vid.play().catch(() => {});
+          };
+
+          const endVideo = () => {
+            videoPlaying = false;
+            tile.classList.remove("is-video-playing");
+            vid.pause();
+          };
+
+          tile.addEventListener("pointerenter", (e) => {
+            if (e.pointerType === "touch") return;
+            startVideo();
+          });
+          tile.addEventListener("pointerleave", endVideo);
+          tile.addEventListener("focus", startVideo);
+          tile.addEventListener("blur", endVideo);
+        });
+
+        scheduleAmbientCycle(1600);
+      }
+
+      function esc(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function mountTabs() {
+        tabsEl.innerHTML = founders
+          .map(
+            (f, idx) => `
+              <button
+                type="button"
+                class="tab"
+                role="tab"
+                id="tab-${esc(f.id)}"
+                aria-selected="${idx === activeIndex}"
+                aria-controls="founder-panel"
+                tabindex="${idx === activeIndex ? "0" : "-1"}"
+                data-index="${idx}"
+              >${esc(f.shortName)}</button>
+            `
+          )
+          .join("");
+
+        tabButtons = Array.from(tabsEl.querySelectorAll(".tab"));
+        tabButtons.forEach((btn) => {
+          btn.addEventListener("click", () => selectFounder(Number(btn.dataset.index), true, true));
+          btn.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowRight") {
+              e.preventDefault();
+              const next = (activeIndex + 1) % founders.length;
+              selectFounder(next, true, true);
+              tabButtons[next]?.focus();
+            } else if (e.key === "ArrowLeft") {
+              e.preventDefault();
+              const prev = (activeIndex - 1 + founders.length) % founders.length;
+              selectFounder(prev, true, true);
+              tabButtons[prev]?.focus();
+            }
+          });
+        });
+      }
+
+      function renderFounder(f, animate) {
+        document.body.setAttribute("data-theme", f.theme);
+        panelEl.setAttribute("aria-labelledby", `tab-${f.id}`);
+
+        topLinkEl.textContent = f.linkLabel;
+        topLinkEl.href = f.linkUrl;
+
+        aboutEl.innerHTML = `
+          <div class="about-left">
+            <h1 class="statement">${STATEMENTS[f.id] || esc(f.name)}</h1>
+            <p class="about-bio">${esc(f.bio)}</p>
+          </div>
+          <div class="portrait-wrap">
+            <img
+              src="${esc(f.avatar)}"
+              alt="${esc(f.name)}"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+            />
+            <span class="portrait-fallback" style="display:none">${esc(f.initials)}</span>
+          </div>
+        `;
+
+        projectsGridEl.innerHTML = f.projects
+          .map((p) => {
+            const span = p.span || 6;
+            const rowSpan = p.rowSpan || 1;
+            const tone = p.tone || "light";
+            const hasReel = Boolean(p.hoverVideo);
+            const hasAmbient = Boolean(p.ambientImage);
+            const hasSpec = Boolean(p.techSpec);
+            const blueprintMarkup = hasSpec && !hasAmbient
+              ? `<div class="tile-blueprint" aria-hidden="true"></div>`
+              : "";
+            const ambientMarkup = hasAmbient
+              ? `<div class="tile-ambient" aria-hidden="true"><div class="tile-ambient-img" style="background-image:url('${esc(p.ambientImage)}')"></div></div>`
+              : "";
+            const videoMarkup = hasReel
+              ? `<div class="tile-video" aria-hidden="true"><video src="${esc(p.hoverVideo)}" muted loop playsinline preload="auto"></video></div>`
+              : "";
+            const specMarkup = hasSpec
+              ? `<p class="tile-spec">${esc(p.techSpec)}</p>`
+              : "";
+            const creativeMarkup = Array.isArray(p.creativeIndex) && p.creativeIndex.length
+              ? `<ul class="tile-creative-list">${p.creativeIndex
+                  .map(
+                    (c) => `
+                      <li class="tile-creative-item">
+                        <span class="tile-creative-label">${esc(c.label)}</span>
+                        <span class="tile-creative-detail">${esc(c.detail)}</span>
+                      </li>
+                    `
+                  )
+                  .join("")}</ul>`
+              : "";
+            return `
+              <a
+                class="tile"
+                href="${esc(p.url)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-tone="${esc(tone)}"
+                data-span="${esc(span)}"
+                data-row-span="${esc(rowSpan)}"
+                data-has-reel="${hasReel}"
+                data-has-ambient="${hasAmbient}"
+                data-has-spec="${hasSpec}"
+                style="--span: ${Number(span)}; --row-span: ${Number(rowSpan)}"
+              >
+                <span class="tile-bg" aria-hidden="true"></span>
+                ${blueprintMarkup}
+                ${ambientMarkup}
+                ${videoMarkup}
+                <div class="tile-top">
+                  <span class="tile-domain">${esc(p.domain)}</span>
+                  <h3 class="tile-title">
+                    <span class="title-roll">
+                      <span class="title-face title-face--rest">${esc(p.title)}</span>
+                      <span class="title-face title-face--hover" aria-hidden="true">${esc(p.title)}</span>
+                    </span>
+                  </h3>
+                </div>
+                <div class="tile-foot">
+                  <p class="tile-summary">${esc(p.summary)}</p>
+                  ${creativeMarkup}
+                  ${specMarkup}
+                </div>
+              </a>
+            `;
+          })
+          .join("");
+
+        bindProjectInteractions();
+
+        expEl.innerHTML = f.experience
+          .map((e) => {
+            const logoMarkup = e.logo
+              ? `<div class="exp-logo"><img src="${esc(e.logo)}" alt="${esc(e.company)} logo" /></div>`
+              : `<div class="exp-logo exp-logo--mono" aria-hidden="true"><span class="exp-monogram">${esc(e.monogram || e.company.slice(0, 2).toUpperCase())}</span></div>`;
+            return `
+              <li class="exp-row">
+                ${logoMarkup}
+                <div class="exp-identity">
+                  <h3 class="exp-company">${esc(e.company)}</h3>
+                  <p class="exp-role">${esc(e.role)}</p>
+                  <span class="exp-meta">${esc(e.meta)}</span>
+                </div>
+                <p class="exp-summary">${esc(e.summary)}</p>
+              </li>
+            `;
+          })
+          .join("");
+
+        const awards = f.awards || [];
+        if (awards.length > 0) {
+          awardsBlockEl.hidden = false;
+          awardsEl.innerHTML = awards
+            .map(
+              (a) => `
+                <article class="award-plaque">
+                  <div>
+                    <p class="award-kicker">
+                      <span>${esc(a.label)}</span>
+                      <span class="award-kicker-sep" aria-hidden="true">/</span>
+                      <span class="award-kicker-issuer">${esc(a.issuer)}</span>
+                    </p>
+                    <h3 class="award-citation">
+                      <em>${esc(a.title)}</em> — <span class="hl">${esc(a.distinction)}</span>
+                    </h3>
+                    <p class="award-note">${esc(a.note)}</p>
+                  </div>
+                  <svg class="award-emblem" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <circle cx="24" cy="20" r="11" />
+                    <path d="M24 13.5l1.9 3.9 4.3.6-3.1 3 .7 4.3-3.8-2-3.8 2 .7-4.3-3.1-3 4.3-.6L24 13.5z" />
+                    <path d="M18 29.5L15 41l9-4 9 4-3-11.5" stroke-linejoin="round" />
+                  </svg>
+                </article>
+              `
+            )
+            .join("");
+        } else {
+          awardsBlockEl.hidden = true;
+          awardsEl.innerHTML = "";
+        }
+
+        if (animate) {
+          panelEl.classList.remove("is-switching");
+          void panelEl.offsetWidth;
+          panelEl.classList.add("is-switching");
+        }
+      }
+
+      function selectFounder(index, updateHash, animate) {
+        if (index < 0 || index >= founders.length) return;
+        activeIndex = index;
+        tabButtons.forEach((btn, idx) => {
+          btn.setAttribute("aria-selected", String(idx === activeIndex));
+          btn.setAttribute("tabindex", idx === activeIndex ? "0" : "-1");
+        });
+        renderFounder(founders[activeIndex], animate);
+        if (updateHash) history.replaceState(null, "", `#${founders[activeIndex].id}`);
+      }
+
+      function initFromHash() {
+        const hash = window.location.hash.replace("#", "").toLowerCase();
+        const idx = founders.findIndex((f) => f.id === hash);
+        selectFounder(idx >= 0 ? idx : 0, false, false);
+      }
+
+      mountTabs();
+      window.addEventListener("hashchange", initFromHash);
+      initFromHash();
+    })();
+  </script>
 </body>
 </html>
